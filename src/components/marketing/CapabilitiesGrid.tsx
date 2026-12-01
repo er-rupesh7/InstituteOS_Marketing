@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Award,
   BarChart3,
@@ -8,89 +10,43 @@ import {
   Layers3,
   Sparkles,
 } from "lucide-react";
+import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 
-const MODULES = [
-  {
-    icon: Layers3,
-    title: "Complete Institute Management",
-    tag: "Core Operations",
-    description:
-      "Unify multi-branch campuses, academic sessions, subjects, staff roles, and audit trails inside one structured workspace.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Admissions & Enquiry CRM",
-    tag: "Growth Pipeline",
-    description:
-      "Capture enquiries from your public microsite with unique tracking codes, counsellor follow-ups, test scheduling, and one-click enrollment.",
-  },
-  {
-    icon: CalendarCheck2,
-    title: "Attendance & Batch Management",
-    tag: "Daily Discipline",
-    description:
-      "Organize cohorts across morning, evening, and repeater batches with fast session attendance logging and instant parent visibility.",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Online Tests & Proctoring",
-    tag: "Exam Integrity",
-    description:
-      "Run timed assessments with isolated server-side answer keys, private proctoring snapshot buckets, and automated tab-switch logging.",
-  },
-  {
-    icon: BarChart3,
-    title: "Student Performance Analytics",
-    tag: "Diagnostic Insight",
-    description:
-      "Break down scores by subject and topic accuracy, track longitudinal mock test trends, and surface intervention priorities early.",
-  },
-  {
-    icon: Sparkles,
-    title: "Scholarships & Remedial Learning",
-    tag: "Adaptive Leveling",
-    description:
-      "Assign A+ through D placement bands from versioned policies, generate merit scholarship slabs, and prescribe weak-topic remedial plans.",
-  },
-  {
-    icon: CreditCard,
-    title: "Fees & Payment Management",
-    tag: "Zero-Markup Ledger",
-    description:
-      "Configure installment plans, accept direct UPI / bank transfers or cash, prevent duplicate UTR submissions, and issue verified receipts.",
-  },
-  {
-    icon: Award,
-    title: "Multi-Locale Academic Readiness",
-    tag: "English • हिन्दी • मराठी",
-    description:
-      "Serve regional families and staff seamlessly with built-in locale support across portals, login pages, and institute communication.",
-  },
+const MODULE_ICONS = [
+  Layers3,
+  ClipboardList,
+  CalendarCheck2,
+  BookOpenCheck,
+  BarChart3,
+  Sparkles,
+  CreditCard,
+  Award,
 ] as const;
 
 export function CapabilitiesGrid() {
+  const { copy } = useMarketingLocale();
+  const c = copy.capabilities;
+
   return (
     <section id="platform" className="bg-slate-50 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-widest text-indigo-600 uppercase">
-              Unified Institute Infrastructure
+              {c.eyebrow}
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-              Built to replace spreadsheets, disconnected exam tools, and manual fee books
+              {c.heading}
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-600">
-            Every workflow shares one PostgreSQL source of truth—so an admission test
-            drives placement, scholarship slabs, batch enrollment, and fee invoices
-            automatically.
+            {c.subheading}
           </p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {MODULES.map((mod) => {
-            const Icon = mod.icon;
+          {c.items.map((mod, idx) => {
+            const Icon = MODULE_ICONS[idx] ?? Layers3;
             return (
               <article
                 key={mod.title}

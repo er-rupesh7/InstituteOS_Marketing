@@ -1,45 +1,28 @@
-import { Database, FileCheck2, KeyRound, Lock, Shield, UserCheck } from "lucide-react";
+"use client";
 
-const SECURITY_CONTROLS = [
-  {
-    icon: Database,
-    title: "PostgreSQL Row-Level Security (RLS)",
-    detail:
-      "Every tenant table enforces organization-scoped RLS predicates at the database engine layer so cross-institute data leakage is blocked even beneath API routes.",
-  },
-  {
-    icon: KeyRound,
-    title: "Server-Side Scoring & Isolated Answer Keys",
-    detail:
-      "Correct options reside in protected `question_answer_keys` tables never readable by student sessions. Exam timers and grading execute strictly on the server.",
-  },
-  {
-    icon: Lock,
-    title: "Private Signed Storage Buckets",
-    detail:
-      "Proctoring camera snapshots, student documents, and payment proofs live in private buckets governed by `<organization_id>/...` path ownership policies.",
-  },
-  {
-    icon: UserCheck,
-    title: "Minor Protection & Explicit Guardian Consent",
-    detail:
-      "Dedicated consent records govern camera proctoring, data processing, and topper result publication—backed by database check constraints.",
-  },
-  {
-    icon: Shield,
-    title: "Strict Platform vs. Tenant Isolation",
-    detail:
-      "Institute owners and directors belong to `organization_memberships`, completely separate from `platform_admins` controlling the CEO Control Center.",
-  },
-  {
-    icon: FileCheck2,
-    title: "Immutable Administrative Audit Trail",
-    detail:
-      "Institute provisioning, director invitations, fee verifications, and scholarship overrides write structured before/after snapshots to `audit_logs`.",
-  },
+import {
+  FileCheck2,
+  FolderLock,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+  UserCheck,
+} from "lucide-react";
+import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
+
+const SECURITY_ICONS = [
+  ShieldCheck,
+  KeyRound,
+  FolderLock,
+  UserCheck,
+  Lock,
+  FileCheck2,
 ] as const;
 
 export function SecurityArchitectureSection() {
+  const { copy } = useMarketingLocale();
+  const s = copy.security;
+
   return (
     <section
       id="architecture"
@@ -52,21 +35,19 @@ export function SecurityArchitectureSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-bold tracking-widest text-cyan-400 uppercase">
-            Security &amp; Multi-Tenant Architecture
+            {s.eyebrow}
           </p>
           <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Database-enforced tenant isolation designed for institutional trust
+            {s.heading}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-300">
-            Coaching institutes handle minor student records, competitive exam IP,
-            and fee ledgers. InstituteOS embeds security controls directly into
-            PostgreSQL policies, storage paths, and server-only verification.
+            {s.subheading}
           </p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SECURITY_CONTROLS.map((item) => {
-            const Icon = item.icon;
+          {s.items.map((item, idx) => {
+            const Icon = SECURITY_ICONS[idx] ?? ShieldCheck;
             return (
               <div
                 key={item.title}

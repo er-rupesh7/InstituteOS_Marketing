@@ -4,17 +4,21 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { marketingDemoInquirySchema } from "@/lib/validators";
+import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type DemoFormInput = z.input<typeof marketingDemoInquirySchema>;
 
 export function DemoInquirySection() {
+  const { copy } = useMarketingLocale();
+  const d = copy.demo;
+
   const [submitState, setSubmitState] = useState<{
     type: "success" | "error";
-    message: string;
+    serverMessage?: string;
   } | null>(null);
   const [honeypot, setHoneypot] = useState("");
 
@@ -41,44 +45,34 @@ export function DemoInquirySection() {
 
     const json = (await res.json().catch(() => null)) as {
       success?: boolean;
-      data?: { message?: string };
       error?: { message?: string };
     } | null;
 
     if (!res.ok || !json?.success) {
       setSubmitState({
         type: "error",
-        message:
-          json?.error?.message ??
-          "Could not submit your request. Please verify your details and try again.",
+        serverMessage: json?.error?.message,
       });
       return;
     }
 
-    setSubmitState({
-      type: "success",
-      message:
-        json.data?.message ??
-        "Request submitted. Our onboarding team will reach out to provision your institute workspace.",
-    });
+    setSubmitState({ type: "success" });
     reset({ studentBand: "200_1000" });
   }
 
   return (
-    <section id="demo" className="bg-white py-20 sm:py-24">
+    <section id="demo" className="border-t border-slate-200 bg-slate-50 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 rounded-3xl border border-slate-200 bg-slate-50/70 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
+        <div className="grid gap-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12 lg:p-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-bold tracking-widest text-indigo-600 uppercase">
-              Institute Onboarding
+              {d.eyebrow}
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-950">
-              Launch your institute workspace with dedicated onboarding
+              {d.heading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Tell us about your coaching institute, batches, and exam tracks. We
-              provision your isolated tenant workspace, white-label microsite, and
-              Director invitation link.
+              {d.subheading}
             </p>
 
             <ul className="mt-6 space-y-3 text-sm text-slate-700">
@@ -87,21 +81,21 @@ export function DemoInquirySection() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
-                Dedicated tenant slug or custom domain setup
+                <span>{d.bullets[0]}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
                   className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
-                Direct Director account invitation with secure password setup
+                <span>{d.bullets[1]}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <ShieldCheck
                   className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600"
                   aria-hidden="true"
                 />
-                Pre-configured level bands, scholarship slabs &amp; UPI fee ledger
+                <span>{d.bullets[2]}</span>
               </li>
             </ul>
           </div>
@@ -111,13 +105,13 @@ export function DemoInquirySection() {
               onSubmit={handleSubmit(onSubmit)}
               aria-labelledby="demo-form-heading"
               noValidate
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8"
             >
               <h3
                 id="demo-form-heading"
                 className="text-lg font-bold tracking-tight text-slate-950"
               >
-                Request an InstituteOS Architecture Demo
+                {d.formTitle}
               </h3>
 
               {/* Honeypot field hidden from users and assistive technology */}
@@ -140,12 +134,12 @@ export function DemoInquirySection() {
                     htmlFor="demo-full-name"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Full name <span aria-hidden="true">*</span>
+                    {d.labels.fullName} <span aria-hidden="true">*</span>
                   </label>
                   <Input
                     id="demo-full-name"
                     autoComplete="name"
-                    placeholder="Dr. Rajesh Kulkarni"
+                    placeholder={d.placeholders.fullName}
                     aria-invalid={Boolean(errors.fullName)}
                     aria-describedby={
                       errors.fullName ? "demo-full-name-error" : undefined
@@ -157,7 +151,7 @@ export function DemoInquirySection() {
                       id="demo-full-name-error"
                       className="mt-1 text-xs text-red-600"
                     >
-                      {errors.fullName.message}
+                      {d.errors.fullName}
                     </p>
                   ) : null}
                 </div>
@@ -167,12 +161,12 @@ export function DemoInquirySection() {
                     htmlFor="demo-institute-name"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Institute name <span aria-hidden="true">*</span>
+                    {d.labels.instituteName} <span aria-hidden="true">*</span>
                   </label>
                   <Input
                     id="demo-institute-name"
                     autoComplete="organization"
-                    placeholder="Apex Science Academy"
+                    placeholder={d.placeholders.instituteName}
                     aria-invalid={Boolean(errors.instituteName)}
                     aria-describedby={
                       errors.instituteName ? "demo-institute-error" : undefined
@@ -184,7 +178,7 @@ export function DemoInquirySection() {
                       id="demo-institute-error"
                       className="mt-1 text-xs text-red-600"
                     >
-                      {errors.instituteName.message}
+                      {d.errors.instituteName}
                     </p>
                   ) : null}
                 </div>
@@ -194,7 +188,7 @@ export function DemoInquirySection() {
                     htmlFor="demo-email"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Work email <span aria-hidden="true">*</span>
+                    {d.labels.email} <span aria-hidden="true">*</span>
                   </label>
                   <Input
                     id="demo-email"
@@ -202,14 +196,14 @@ export function DemoInquirySection() {
                     autoComplete="email"
                     autoCapitalize="none"
                     spellCheck={false}
-                    placeholder="director@institute.in"
+                    placeholder={d.placeholders.email}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "demo-email-error" : undefined}
                     {...register("email")}
                   />
                   {errors.email ? (
                     <p id="demo-email-error" className="mt-1 text-xs text-red-600">
-                      {errors.email.message}
+                      {d.errors.email}
                     </p>
                   ) : null}
                 </div>
@@ -219,21 +213,21 @@ export function DemoInquirySection() {
                     htmlFor="demo-phone"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Mobile / WhatsApp number <span aria-hidden="true">*</span>
+                    {d.labels.phone} <span aria-hidden="true">*</span>
                   </label>
                   <Input
                     id="demo-phone"
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="+91 98XXXXXXXX"
+                    placeholder={d.placeholders.phone}
                     aria-invalid={Boolean(errors.phone)}
                     aria-describedby={errors.phone ? "demo-phone-error" : undefined}
                     {...register("phone")}
                   />
                   {errors.phone ? (
                     <p id="demo-phone-error" className="mt-1 text-xs text-red-600">
-                      {errors.phone.message}
+                      {d.errors.phone}
                     </p>
                   ) : null}
                 </div>
@@ -243,12 +237,12 @@ export function DemoInquirySection() {
                     htmlFor="demo-city"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    City
+                    {d.labels.city}
                   </label>
                   <Input
                     id="demo-city"
                     autoComplete="address-level2"
-                    placeholder="Pune / Kota / Delhi"
+                    placeholder={d.placeholders.city}
                     {...register("city")}
                   />
                 </div>
@@ -258,17 +252,17 @@ export function DemoInquirySection() {
                     htmlFor="demo-student-band"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Active student strength
+                    {d.labels.studentBand}
                   </label>
                   <select
                     id="demo-student-band"
                     className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus-visible:border-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-600/20 sm:text-sm"
                     {...register("studentBand")}
                   >
-                    <option value="under_200">Up to 200 students</option>
-                    <option value="200_1000">200 – 1,000 students</option>
-                    <option value="1000_5000">1,000 – 5,000 students</option>
-                    <option value="5000_plus">5,000+ multi-branch network</option>
+                    <option value="under_200">{d.studentBands.under_200}</option>
+                    <option value="200_1000">{d.studentBands["200_1000"]}</option>
+                    <option value="1000_5000">{d.studentBands["1000_5000"]}</option>
+                    <option value="5000_plus">{d.studentBands["5000_plus"]}</option>
                   </select>
                 </div>
               </div>
@@ -278,12 +272,12 @@ export function DemoInquirySection() {
                   htmlFor="demo-notes"
                   className="mb-1.5 block text-sm font-medium text-slate-800"
                 >
-                  Exam tracks &amp; priorities
+                  {d.labels.notes}
                 </label>
                 <textarea
                   id="demo-notes"
                   rows={3}
-                  placeholder="JEE/NEET test series, manual UPI verification, parent portal, custom website..."
+                  placeholder={d.placeholders.notes}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-600/20 sm:text-sm"
                   {...register("notes")}
                 />
@@ -299,7 +293,9 @@ export function DemoInquirySection() {
                         : "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                     }
                   >
-                    {submitState.message}
+                    {submitState.type === "success"
+                      ? d.submitSuccess
+                      : submitState.serverMessage || d.errors.genericSubmit}
                   </div>
                 ) : null}
               </div>
@@ -310,7 +306,7 @@ export function DemoInquirySection() {
                 disabled={isSubmitting}
                 className="mt-5 w-full"
               >
-                {isSubmitting ? "Submitting request..." : "Schedule Demo & Onboarding"}
+                {isSubmitting ? d.submitBusy : d.submitIdle}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </form>

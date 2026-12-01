@@ -1,10 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Noto_Sans_Devanagari,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -23,16 +33,16 @@ export const metadata: Metadata = {
     template: "%s | InstituteOS",
   },
   description:
-    "Run your entire coaching institute from one intelligent platform. Admissions CRM, batch & attendance tracking, proctored online exams, level placement, scholarships, fee ledgers, white-label institute websites, and role-based portals.",
+    "Run your entire coaching institute from one place. Manage admissions, student attendance, online tests, scholarships, fees, parent updates, and your institute's website.",
   keywords: [
     "coaching institute management software",
     "InstituteOS",
-    "coaching ERP",
-    "online test and proctoring platform",
+    "coaching management app",
+    "online test software for coaching",
     "institute fee management",
-    "JEE NEET coaching software",
-    "student parent portal",
-    "white label institute website builder",
+    "student attendance software",
+    "parent student portal",
+    "coaching institute website builder",
   ],
   authors: [{ name: "InstituteOS" }],
   openGraph: {
@@ -40,15 +50,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "InstituteOS",
-    title: "InstituteOS — Run Your Entire Coaching Institute From One Intelligent Platform",
+    title: "InstituteOS — Run Your Entire Coaching Institute From One Place",
     description:
-      "Multi-tenant coaching institute operating system uniting Director analytics, Teacher operations, Student exams, Parent transparency, Fee ledgers, and white-label institute websites.",
+      "Manage admissions, batches, attendance, online tests, scholarships, fees, and your institute's website with dedicated logins for Directors, Teachers, Students, and Parents.",
   },
   twitter: {
     card: "summary_large_image",
     title: "InstituteOS — Coaching Institute Management Software & App",
     description:
-      "Unify admissions, batches, online tests, scholarships, fees, and white-label institute websites in one multi-tenant platform.",
+      "Manage admissions, batches, attendance, online tests, scholarships, fees, and your institute website in one easy platform.",
   },
   robots: {
     index: true,
@@ -68,8 +78,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen font-[family-name:var(--font-sans)] text-slate-950 antialiased">
+    <html
+      lang="en"
+      className={`${sans.variable} ${devanagari.variable} ${mono.variable}`}
+    >
+      <body className="min-h-screen font-[family-name:var(--font-sans),var(--font-devanagari),sans-serif] text-slate-950 antialiased">
         {children}
       </body>
     </html>

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "InstituteOS — Coaching Institute Management Platform",
+    name: "InstituteOS — Coaching Institute Management Software",
     short_name: "InstituteOS",
     description:
-      "Coaching institute management software & mobile-first platform uniting admissions, academics, exams, fees, and white-label websites.",
+      "Run your entire coaching institute from one place: admissions, attendance, online tests, fees, parent updates, and your institute website.",
     start_url: "/",
     display: "standalone",
     background_color: "#090d16",

@@ -1,25 +1,32 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("InstituteOS Marketing Website", () => {
-  test("renders hero, interactive workspace preview, portals tabs, pricing, and no horizontal overflow", async ({
+  test("renders customer-friendly English copy without technical jargon and supports interactive tabs", async ({
     page,
   }) => {
     await page.goto("/");
 
     await expect(
       page.getByRole("heading", {
-        name: /Run Your Entire Coaching Institute From One Intelligent Platform/i,
+        name: /Run Your Entire Coaching Institute From One Place/i,
       }),
     ).toBeVisible();
 
+    const visibleText = await page.locator("main").innerText();
+    expect(visibleText).not.toMatch(
+      /\b(PostgreSQL|RLS|RBAC|question_answer_keys|audit_logs|multi-tenant)\b/i,
+    );
+
     // Switch hero preview tab
-    await page.getByRole("tab", { name: "Admissions CRM" }).click();
-    await expect(page.getByText(/Enquiry Pipeline & Tracking Codes/i)).toBeVisible();
+    await page.getByRole("tab", { name: "New Enquiries" }).click();
+    await expect(
+      page.getByText(/Admission Enquiries & Follow-Ups/i),
+    ).toBeVisible();
 
     // Switch portal tab
     await page.getByRole("tab", { name: /Parent Portal/i }).click();
     await expect(
-      page.getByText(/Transparent academic progress, attendance clarity/i),
+      page.getByText(/Peace of mind for parents with clear attendance/i),
     ).toBeVisible();
 
     // Verify no horizontal overflow on desktop (1366px)
@@ -29,13 +36,54 @@ test.describe("InstituteOS Marketing Website", () => {
     expect(desktopOverflow).toBe(false);
   });
 
-  test("supports 390px mobile viewport without horizontal overflow and opens mobile nav", async ({
+  test("switches cleanly between English and Hindi while preserving demo form data", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const nameField = page.getByLabel(/Your Full Name/i);
+    await nameField.fill("Dr. Meera Deshmukh");
+    await page.getByLabel(/Coaching Institute Name/i).fill("Navodaya Academy");
+
+    await page.getByRole("button", { name: "हिन्दी" }).click();
+
+    await expect(
+      page.getByRole("heading", {
+        name: /अपने पूरे कोचिंग इंस्टीट्यूट को एक ही जगह से चलाएं/i,
+      }),
+    ).toBeVisible();
+
+    // Entered values survive language switch
+    await expect(page.getByLabel(/आपका पूरा नाम/i)).toHaveValue(
+      "Dr. Meera Deshmukh",
+    );
+    await expect(page.getByLabel(/कोचिंग इंस्टीट्यूट का नाम/i)).toHaveValue(
+      "Navodaya Academy",
+    );
+
+    // Switch back to English
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(
+      page.getByRole("heading", {
+        name: /Run Your Entire Coaching Institute From One Place/i,
+      }),
+    ).toBeVisible();
+  });
+
+  test("supports 390px mobile viewport in English and Hindi without horizontal overflow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
-    const menuButton = page.getByRole("button", { name: /Open navigation menu/i });
+    await page.getByRole("button", { name: "हिन्दी" }).click();
+    await expect(
+      page.getByRole("heading", {
+        name: /अपने पूरे कोचिंग इंस्टीट्यूट को एक ही जगह से चलाएं/i,
+      }),
+    ).toBeVisible();
+
+    const menuButton = page.getByRole("button", { name: /मेनू खोलें/i });
     await expect(menuButton).toBeVisible();
     await menuButton.click();
     await expect(page.getByRole("navigation", { name: "Mobile Primary" })).toBeVisible();
@@ -47,18 +95,32 @@ test.describe("InstituteOS Marketing Website", () => {
   });
 
   test("submits demo inquiry form cleanly", async ({ page }) => {
+    await page.route("**/api/marketing/demo", async (route) => {
+      await route.fulfill({
+        status: 201,
+        contentType: "application/json",
+        body: JSON.stringify({
+          success: true,
+          data: { received: true, persisted: false },
+        }),
+      });
+    });
+
     await page.goto("/#demo");
 
-    await page.getByLabel(/Full name/i).fill("Dr. Meera Deshmukh");
-    await page.getByLabel(/Institute name/i).fill("Navodaya Science Institute");
-    await page.getByLabel(/Work email/i).fill("director@navodaya.in");
-    await page.getByLabel(/Mobile \/ WhatsApp number/i).fill("+919800001234");
+    await page.getByLabel(/Your Full Name/i).fill("Dr. Meera Deshmukh");
     await page
-      .getByRole("button", { name: /Schedule Demo & Onboarding/i })
+      .getByLabel(/Coaching Institute Name/i)
+      .fill("Navodaya Science Institute");
+    await page.getByLabel(/Email Address/i).fill("director@navodaya.in");
+    await page.getByLabel(/Mobile \/ WhatsApp Number/i).fill("+919800001234");
+    await page
+      .locator("form")
+      .getByRole("button", { name: /Schedule a Free Demo/i })
       .click();
 
     await expect(
-      page.getByText(/InstituteOS onboarding request has been logged/i),
+      page.getByText(/Your demo request has been received/i),
     ).toBeVisible();
   });
 });

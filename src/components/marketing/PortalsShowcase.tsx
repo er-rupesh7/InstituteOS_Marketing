@@ -8,173 +8,41 @@ import {
   HeartHandshake,
   Presentation,
 } from "lucide-react";
+import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 import { cn } from "@/lib/utils/cn";
 
-interface PortalSpec {
-  id: string;
-  label: string;
-  roleBadge: string;
-  headline: string;
-  description: string;
-  icon: typeof Building2;
-  capabilities: string[];
-  mockRows: { title: string; detail: string; status: string }[];
-}
-
-const PORTALS: PortalSpec[] = [
-  {
-    id: "director",
-    label: "Director Dashboard",
-    roleBadge: "Owner • Director • Management",
-    headline: "Complete institutional visibility across branches, batches, and revenue.",
-    description:
-      "Approve merit scholarships, verify manual UPI/bank fee settlements, publish versioned website updates, and monitor admission conversion in real time.",
-    icon: Building2,
-    capabilities: [
-      "Multi-branch academic session & batch governance",
-      "Manual UPI / NEFT UTR verification & invoice ledger",
-      "Scholarship policy slabs with explicit approval guardrails",
-      "White-label branding, custom domains, and CMS publishing",
-    ],
-    mockRows: [
-      {
-        title: "Scholarship Approval Queue",
-        detail: "Merit Gold (85%+ score) recommendation ready",
-        status: "Director Sign-off",
-      },
-      {
-        title: "Fee Verification Ledger",
-        detail: "Unique UTR validation & receipt issuance",
-        status: "Audit Logged",
-      },
-      {
-        title: "Public Website Version v4",
-        detail: "Courses, faculty & consented toppers published",
-        status: "Live",
-      },
-    ],
-  },
-  {
-    id: "teacher",
-    label: "Teacher Portal",
-    roleBadge: "Faculty • Academic Mentors",
-    headline: "Focus faculty time on teaching, targeted DPPs, and remedial coaching.",
-    description:
-      "Take fast batch attendance, author tagged question banks, review proctored test analytics, and assign topic-specific practice sheets to struggling cohorts.",
-    icon: Presentation,
-    capabilities: [
-      "One-tap batch attendance sessions & absentee visibility",
-      "Question bank mapped to subjects, topics, and difficulty",
-      "Daily Practice Problem (DPP) distribution & submission checks",
-      "Weak-topic heatmaps & structured remedial plans",
-    ],
-    mockRows: [
-      {
-        title: "Morning Physics Batch Attendance",
-        detail: "Session recorded with instant parent visibility",
-        status: "Completed",
-      },
-      {
-        title: "Electrostatics Diagnostic DPP",
-        detail: "Auto-assigned to Band C & D weak-topic cohorts",
-        status: "Active",
-      },
-      {
-        title: "Proctoring Anomaly Review",
-        detail: "Tab-switch timestamps surfaced for faculty check",
-        status: "Verified",
-      },
-    ],
-  },
-  {
-    id: "student",
-    label: "Student Portal",
-    roleBadge: "Learners • Exam Candidates",
-    headline: "Distraction-free testing, clarity on weak topics, and structured growth.",
-    description:
-      "Attempt timed CBT exams with autosaved answers, inspect section-wise scorecards, track level progression (A+ to D), and practice daily DPPs.",
-    icon: GraduationCap,
-    capabilities: [
-      "Timed CBT runner with resilient answer persistence",
-      "Server-calculated results & topic-level accuracy breakdown",
-      "Personalized remedial tasks from assessment gaps",
-      "Transparent batch schedule & fee invoice status",
-    ],
-    mockRows: [
-      {
-        title: "All-India Mock Test · JEE Pattern",
-        detail: "Server-enforced timer & isolated answer keys",
-        status: "Ready",
-      },
-      {
-        title: "Level Assignment: Band A",
-        detail: "Rule-based placement with transparent policy version",
-        status: "Updated",
-      },
-      {
-        title: "Remedial Practice Queue",
-        detail: "Rotational Mechanics & Organic Isomerism drills",
-        status: "3 Tasks",
-      },
-    ],
-  },
-  {
-    id: "parent",
-    label: "Parent Portal",
-    roleBadge: "Guardians • OTP Verified",
-    headline: "Transparent academic progress, attendance clarity, and digital fee receipts.",
-    description:
-      "Parents log in securely to monitor attendance, view exam performance and level progress, submit UPI payment references, and manage minor consent records.",
-    icon: HeartHandshake,
-    capabilities: [
-      "Mobile OTP sign-in linked strictly to verified guardian records",
-      "Attendance history & upcoming assessment alerts",
-      "Direct UPI / Bank transfer submission with proof upload",
-      "Explicit consent controls for proctoring & result publication",
-    ],
-    mockRows: [
-      {
-        title: "Monthly Attendance Summary",
-        detail: "Real-time session presence & batch schedule",
-        status: "Synced",
-      },
-      {
-        title: "Term 2 Fee Installment",
-        detail: "Submit 12-digit UTR & download verified receipt",
-        status: "Open",
-      },
-      {
-        title: "Guardian Consent Record",
-        detail: "Proctoring & topper publication permissions",
-        status: "Recorded",
-      },
-    ],
-  },
-];
+const PORTAL_ICONS: Record<string, typeof Building2> = {
+  director: Building2,
+  teacher: Presentation,
+  student: GraduationCap,
+  parent: HeartHandshake,
+};
 
 export function PortalsShowcase() {
   const [selectedId, setSelectedId] = useState<string>("director");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { copy } = useMarketingLocale();
+  const portals = copy.portals.items;
 
   const selectedPortal =
-    PORTALS.find((p) => p.id === selectedId) ?? PORTALS[0]!;
+    portals.find((p) => p.id === selectedId) ?? portals[0]!;
 
   function handleKeyDown(e: React.KeyboardEvent, index: number) {
     let nextIndex = index;
     if (e.key === "ArrowRight") {
-      nextIndex = (index + 1) % PORTALS.length;
+      nextIndex = (index + 1) % portals.length;
     } else if (e.key === "ArrowLeft") {
-      nextIndex = (index - 1 + PORTALS.length) % PORTALS.length;
+      nextIndex = (index - 1 + portals.length) % portals.length;
     } else if (e.key === "Home") {
       nextIndex = 0;
     } else if (e.key === "End") {
-      nextIndex = PORTALS.length - 1;
+      nextIndex = portals.length - 1;
     } else {
       return;
     }
 
     e.preventDefault();
-    const nextPortal = PORTALS[nextIndex];
+    const nextPortal = portals[nextIndex];
     if (nextPortal) {
       setSelectedId(nextPortal.id);
       tabRefs.current[nextIndex]?.focus();
@@ -186,25 +54,23 @@ export function PortalsShowcase() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-bold tracking-widest text-indigo-600 uppercase">
-            Four Role-Isolated Portals
+            {copy.portals.eyebrow}
           </p>
           <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            Every stakeholder gets a purpose-built workspace
+            {copy.portals.heading}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Strict role-based access control ensures directors, teachers, students,
-            and parents only see the tools and records authorized for their role.
+            {copy.portals.subheading}
           </p>
         </div>
 
-        {/* Accessible single-row horizontally scrollable tablist */}
         <div
           role="tablist"
-          aria-label="InstituteOS Portals"
+          aria-label={copy.portals.eyebrow}
           className="mt-10 flex gap-2 overflow-x-auto border-b border-slate-200 pb-px"
         >
-          {PORTALS.map((portal, idx) => {
-            const Icon = portal.icon;
+          {portals.map((portal, idx) => {
+            const Icon = PORTAL_ICONS[portal.id] ?? Building2;
             const isSelected = portal.id === selectedId;
             return (
               <button
@@ -234,9 +100,9 @@ export function PortalsShowcase() {
         </div>
 
         <div className="mt-8">
-          {PORTALS.map((portal) => {
+          {portals.map((portal) => {
             const isSelected = portal.id === selectedPortal.id;
-            const Icon = portal.icon;
+            const Icon = PORTAL_ICONS[portal.id] ?? Building2;
             return (
               <div
                 key={portal.id}
@@ -276,10 +142,10 @@ export function PortalsShowcase() {
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                         <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-                          {portal.label} Workflows
+                          {portal.panelHeader}
                         </span>
                         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                          Role Verified
+                          {copy.portals.statusTag}
                         </span>
                       </div>
                       <div className="mt-4 space-y-3">

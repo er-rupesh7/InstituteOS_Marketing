@@ -9,45 +9,46 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 import { cn } from "@/lib/utils/cn";
 
 type PreviewTabId = "director" | "admissions" | "exams" | "fees";
 
-const TABS: { id: PreviewTabId; label: string }[] = [
-  { id: "director", label: "Director View" },
-  { id: "admissions", label: "Admissions CRM" },
-  { id: "exams", label: "Proctored Exams" },
-  { id: "fees", label: "UPI Fee Ledger" },
-];
-
 export function HeroWorkspacePreview() {
   const [active, setActive] = useState<PreviewTabId>("director");
+  const { copy } = useMarketingLocale();
+  const p = copy.heroPreview;
+
+  const tabs: { id: PreviewTabId; label: string }[] = [
+    { id: "director", label: p.tabs.director },
+    { id: "admissions", label: p.tabs.admissions },
+    { id: "exams", label: p.tabs.exams },
+    { id: "fees", label: p.tabs.fees },
+  ];
 
   return (
     <div className="relative rounded-3xl border border-slate-200/90 bg-white p-2 shadow-2xl shadow-slate-900/10">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-slate-100">
-        {/* Top chrome */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/90 px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
             <span className="ml-2 font-[family-name:var(--font-mono)] text-[11px] text-slate-400">
-              apex-academy.instituteos.app
+              {p.sampleUrl}
             </span>
           </div>
           <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
-            Interactive Preview · Sample Workspace
+            {p.sampleBadge}
           </span>
         </div>
 
-        {/* Sub-toolbar tabs */}
         <div
           role="tablist"
-          aria-label="Workspace preview modules"
+          aria-label={p.sampleBadge}
           className="flex gap-1 overflow-x-auto border-b border-slate-800 bg-slate-900/60 px-3 py-2"
         >
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const selected = active === tab.id;
             return (
               <button
@@ -69,30 +70,41 @@ export function HeroWorkspacePreview() {
           })}
         </div>
 
-        {/* Workspace body */}
         <div className="p-4 sm:p-5">
           {active === "director" ? (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-                  <p className="text-[11px] text-slate-400">Active Batches</p>
-                  <p className="mt-1 text-xl font-bold text-white">12</p>
+                  <p className="text-[11px] text-slate-400">
+                    {p.director.card1Label}
+                  </p>
+                  <p className="mt-1 text-xl font-bold text-white">
+                    {p.director.card1Value}
+                  </p>
                   <p className="mt-0.5 text-[11px] text-emerald-400">
-                    Main + 2 Branches
+                    {p.director.card1Sub}
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-                  <p className="text-[11px] text-slate-400">Level Distribution</p>
-                  <p className="mt-1 text-xl font-bold text-white">A+ to D</p>
+                  <p className="text-[11px] text-slate-400">
+                    {p.director.card2Label}
+                  </p>
+                  <p className="mt-1 text-xl font-bold text-white">
+                    {p.director.card2Value}
+                  </p>
                   <p className="mt-0.5 text-[11px] text-indigo-300">
-                    Policy-driven bands
+                    {p.director.card2Sub}
                   </p>
                 </div>
                 <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3 sm:col-span-1">
-                  <p className="text-[11px] text-slate-400">Fee Queue</p>
-                  <p className="mt-1 text-xl font-bold text-white">UTR Sync</p>
+                  <p className="text-[11px] text-slate-400">
+                    {p.director.card3Label}
+                  </p>
+                  <p className="mt-1 text-xl font-bold text-white">
+                    {p.director.card3Value}
+                  </p>
                   <p className="mt-0.5 text-[11px] text-amber-300">
-                    Manual verification ready
+                    {p.director.card3Sub}
                   </p>
                 </div>
               </div>
@@ -100,16 +112,12 @@ export function HeroWorkspacePreview() {
               <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
                 <div className="mb-2.5 flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-200">
-                    Placement &amp; Scholarship Engine
+                    {p.director.panelTitle}
                   </span>
-                  <span className="text-slate-400">Server-Verified</span>
+                  <span className="text-slate-400">{p.director.panelTag}</span>
                 </div>
                 <div className="space-y-2">
-                  {[
-                    { band: "Band A+ (90%+)", label: "Merit Platinum Slab", w: "86%" },
-                    { band: "Band A (75–89%)", label: "Merit Gold Slab", w: "68%" },
-                    { band: "Band B (60–74%)", label: "Core Target Batch", w: "52%" },
-                  ].map((row) => (
+                  {p.director.rows.map((row) => (
                     <div key={row.band} className="space-y-1">
                       <div className="flex justify-between text-[11px]">
                         <span className="text-slate-300">{row.band}</span>
@@ -133,31 +141,12 @@ export function HeroWorkspacePreview() {
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span className="flex items-center gap-1.5 font-medium text-slate-200">
                   <Users className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-                  Enquiry Pipeline &amp; Tracking Codes
+                  {p.admissions.title}
                 </span>
-                <span>Counsellor Queue</span>
+                <span>{p.admissions.subtitle}</span>
               </div>
               <div className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/80 text-xs">
-                {[
-                  {
-                    name: "Sample Enquiry · JEE 2-Year",
-                    code: "ENQ-2026-041",
-                    stage: "Test Scheduled",
-                    tone: "text-cyan-300 bg-cyan-500/10 border-cyan-500/30",
-                  },
-                  {
-                    name: "Sample Enquiry · NEET Target",
-                    code: "ENQ-2026-042",
-                    stage: "Scholarship Offered",
-                    tone: "text-emerald-300 bg-emerald-500/10 border-emerald-500/30",
-                  },
-                  {
-                    name: "Sample Enquiry · Class 9 Foundation",
-                    code: "ENQ-2026-043",
-                    stage: "Guardian Consent Pending",
-                    tone: "text-amber-300 bg-amber-500/10 border-amber-500/30",
-                  },
-                ].map((item) => (
+                {p.admissions.rows.map((item) => (
                   <div
                     key={item.code}
                     className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5"
@@ -187,30 +176,23 @@ export function HeroWorkspacePreview() {
               <div className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 font-medium text-slate-200">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  Server-Scored Assessment &amp; Proctoring
+                  {p.exams.title}
                 </span>
-                <span className="text-emerald-400">Answer Keys Isolated</span>
+                <span className="text-emerald-400">{p.exams.badge}</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs">
-                  <p className="font-semibold text-white">Camera &amp; Focus Telemetry</p>
-                  <p className="mt-1 text-slate-400">
-                    Snapshots stored in private org-scoped buckets; tab-switch events
-                    logged for admin review.
-                  </p>
+                  <p className="font-semibold text-white">{p.exams.card1Title}</p>
+                  <p className="mt-1 text-slate-400">{p.exams.card1Desc}</p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs">
-                  <p className="font-semibold text-white">Automated Weak-Topic Plan</p>
-                  <p className="mt-1 text-slate-400">
-                    Missed sub-topics immediately generate targeted remedial DPPs and
-                    level placement updates.
-                  </p>
+                  <p className="font-semibold text-white">{p.exams.card2Title}</p>
+                  <p className="mt-1 text-slate-400">{p.exams.card2Desc}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-xs text-slate-300">
                 <Award className="h-4 w-4 shrink-0 text-indigo-400" aria-hidden="true" />
-                Scholarship award recommendations require director approval before fee
-                invoice adjustment.
+                {p.exams.footerNote}
               </div>
             </div>
           ) : null}
@@ -220,28 +202,28 @@ export function HeroWorkspacePreview() {
               <div className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 font-medium text-slate-200">
                   <CreditCard className="h-4 w-4 text-indigo-400" aria-hidden="true" />
-                  Manual UPI &amp; Bank Verification Ledger
+                  {p.fees.title}
                 </span>
-                <span className="text-slate-400">UTR Deduplicated</span>
+                <span className="text-slate-400">{p.fees.badge}</span>
               </div>
               <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Installment #1 · UTR 432910884122</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-400">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-300">{p.fees.row1Label}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-emerald-400">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Verified
+                    {p.fees.row1Status}
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-800 pt-2">
-                  <span className="text-slate-300">Installment #2 · Bank NEFT Ref</span>
-                  <span className="text-amber-300">Pending Review</span>
+                <div className="flex items-center justify-between gap-2 border-t border-slate-800 pt-2">
+                  <span className="text-slate-300">{p.fees.row2Label}</span>
+                  <span className="shrink-0 text-amber-300">{p.fees.row2Status}</span>
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-800 pt-2 text-[11px] text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2 text-[11px] text-slate-400">
                   <span className="flex items-center gap-1">
                     <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Immutable audit trail on every approval
+                    {p.fees.footerLeft}
                   </span>
-                  <span>Zero Gateway Markup</span>
+                  <span>{p.fees.footerRight}</span>
                 </div>
               </div>
             </div>
