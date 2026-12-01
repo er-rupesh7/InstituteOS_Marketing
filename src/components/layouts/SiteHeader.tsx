@@ -58,9 +58,9 @@ export function SiteHeader({
   const { copy } = useMarketingLocale();
 
   const navLinks = [
-    { href: "#platform", label: copy.nav.features },
     { href: "#portals", label: copy.nav.portals },
-    { href: "#architecture", label: copy.nav.security },
+    { href: "#workflow", label: copy.nav.workflow },
+    { href: "#platform", label: copy.nav.features },
     { href: "#pricing", label: copy.nav.pricing },
     { href: "#faq", label: copy.nav.faqs },
   ];

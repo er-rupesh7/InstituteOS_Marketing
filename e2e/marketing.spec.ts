@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("InstituteOS Marketing Website", () => {
-  test("renders customer-friendly English copy without technical jargon and supports interactive tabs", async ({
+  test("renders connected product vision, all four portals, workflow story, and zero jargon", async ({
     page,
   }) => {
     await page.goto("/");
 
     await expect(
       page.getByRole("heading", {
-        name: /Run Your Entire Coaching Institute From One Place/i,
+        name: /Your Entire Institute\. Every Person\. One Connected Platform\./i,
       }),
     ).toBeVisible();
 
@@ -17,16 +17,20 @@ test.describe("InstituteOS Marketing Website", () => {
       /\b(PostgreSQL|RLS|RBAC|question_answer_keys|audit_logs|multi-tenant)\b/i,
     );
 
-    // Switch hero preview tab
-    await page.getByRole("tab", { name: "New Enquiries" }).click();
-    await expect(
-      page.getByText(/Admission Enquiries & Follow-Ups/i),
-    ).toBeVisible();
-
-    // Switch portal tab
+    // Switch across all 4 portal tabs
     await page.getByRole("tab", { name: /Parent Portal/i }).click();
+    await expect(page.getByText(/This Week's Attendance/i)).toBeVisible();
+
+    await page.getByRole("tab", { name: /Student Portal/i }).click();
+    await expect(page.getByText(/Upcoming Online Exam/i)).toBeVisible();
+
+    await page.getByRole("tab", { name: /Teacher Portal/i }).click();
+    await expect(page.getByText(/Quick Batch Attendance/i)).toBeVisible();
+
+    // Check workflow timeline
+    await page.getByText(/Student takes an online test/i).click();
     await expect(
-      page.getByText(/Peace of mind for parents with clear attendance/i),
+      page.getByRole("heading", { name: /Student takes an online test/i }),
     ).toBeVisible();
 
     // Verify no horizontal overflow on desktop (1366px)
@@ -41,19 +45,17 @@ test.describe("InstituteOS Marketing Website", () => {
   }) => {
     await page.goto("/");
 
-    const nameField = page.getByLabel(/Your Full Name/i);
-    await nameField.fill("Dr. Meera Deshmukh");
+    await page.getByLabel(/Your Full Name/i).fill("Dr. Meera Deshmukh");
     await page.getByLabel(/Coaching Institute Name/i).fill("Navodaya Academy");
 
     await page.getByRole("button", { name: "हिन्दी" }).click();
 
     await expect(
       page.getByRole("heading", {
-        name: /अपने पूरे कोचिंग इंस्टीट्यूट को एक ही जगह से चलाएं/i,
+        name: /आपका पूरा इंस्टीट्यूट। हर व्यक्ति। एक ही प्लेटफॉर्म।/i,
       }),
     ).toBeVisible();
 
-    // Entered values survive language switch
     await expect(page.getByLabel(/आपका पूरा नाम/i)).toHaveValue(
       "Dr. Meera Deshmukh",
     );
@@ -61,11 +63,10 @@ test.describe("InstituteOS Marketing Website", () => {
       "Navodaya Academy",
     );
 
-    // Switch back to English
     await page.getByRole("button", { name: "English" }).click();
     await expect(
       page.getByRole("heading", {
-        name: /Run Your Entire Coaching Institute From One Place/i,
+        name: /Your Entire Institute\. Every Person\. One Connected Platform\./i,
       }),
     ).toBeVisible();
   });
@@ -79,7 +80,7 @@ test.describe("InstituteOS Marketing Website", () => {
     await page.getByRole("button", { name: "हिन्दी" }).click();
     await expect(
       page.getByRole("heading", {
-        name: /अपने पूरे कोचिंग इंस्टीट्यूट को एक ही जगह से चलाएं/i,
+        name: /आपका पूरा इंस्टीट्यूट। हर व्यक्ति। एक ही प्लेटफॉर्म।/i,
       }),
     ).toBeVisible();
 

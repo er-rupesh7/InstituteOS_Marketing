@@ -2,25 +2,26 @@
 
 import {
   Award,
-  BarChart3,
+  Bell,
   BookOpenCheck,
-  CalendarCheck2,
+  Building2,
   ClipboardList,
   CreditCard,
-  Layers3,
-  Sparkles,
+  MapPin,
+  Users,
 } from "lucide-react";
 import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
+import { cn } from "@/lib/utils/cn";
 
 const MODULE_ICONS = [
-  Layers3,
+  Building2,
   ClipboardList,
-  CalendarCheck2,
-  BookOpenCheck,
-  BarChart3,
-  Sparkles,
-  CreditCard,
   Award,
+  BookOpenCheck,
+  CreditCard,
+  Bell,
+  Users,
+  MapPin,
 ] as const;
 
 export function CapabilitiesGrid() {
@@ -28,7 +29,7 @@ export function CapabilitiesGrid() {
   const c = copy.capabilities;
 
   return (
-    <section id="platform" className="bg-slate-50 py-20 sm:py-24">
+    <section id="platform" className="border-t border-slate-200 bg-slate-50 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -46,7 +47,7 @@ export function CapabilitiesGrid() {
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {c.items.map((mod, idx) => {
-            const Icon = MODULE_ICONS[idx] ?? Layers3;
+            const Icon = MODULE_ICONS[idx] ?? Building2;
             return (
               <article
                 key={mod.title}
@@ -57,7 +58,14 @@ export function CapabilitiesGrid() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                    <span
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 text-[11px] font-semibold",
+                        mod.planned
+                          ? "border-amber-200 bg-amber-50 text-amber-800"
+                          : "border-slate-200 bg-slate-100 text-slate-600",
+                      )}
+                    >
                       {mod.tag}
                     </span>
                   </div>

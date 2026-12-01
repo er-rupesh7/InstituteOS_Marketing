@@ -78,7 +78,7 @@ export function SiteFooter({
               </li>
               <li>
                 <a href="#architecture" className="hover:text-white">
-                  {copy.nav.security}
+                  {copy.security.eyebrow}
                 </a>
               </li>
               <li>

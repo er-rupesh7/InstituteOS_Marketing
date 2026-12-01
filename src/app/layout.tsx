@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | InstituteOS",
   },
   description:
-    "Run your entire coaching institute from one place. Manage admissions, student attendance, online tests, scholarships, fees, parent updates, and your institute's website.",
+    "Your entire institute. Every person. One connected platform. Unite Directors, staff, teachers, students, and parents with admissions, attendance, fees, online exams, and your institute website.",
   keywords: [
     "coaching institute management software",
     "InstituteOS",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "InstituteOS",
-    title: "InstituteOS — Run Your Entire Coaching Institute From One Place",
+    title: "InstituteOS — Your Entire Institute. Every Person. One Connected Platform.",
     description:
-      "Manage admissions, batches, attendance, online tests, scholarships, fees, and your institute's website with dedicated logins for Directors, Teachers, Students, and Parents.",
+      "Admissions, staff management, student attendance, fees, online examinations, parent updates, and student performance — all in one simple platform.",
   },
   twitter: {
     card: "summary_large_image",

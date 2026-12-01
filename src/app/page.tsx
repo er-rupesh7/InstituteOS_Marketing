@@ -4,9 +4,11 @@ import { MarketingLocaleProvider } from "@/components/marketing/MarketingLocaleP
 import { SiteHeader } from "@/components/layouts/SiteHeader";
 import { SiteFooter } from "@/components/layouts/SiteFooter";
 import { HeroSection } from "@/components/marketing/HeroSection";
-import { CapabilitiesGrid } from "@/components/marketing/CapabilitiesGrid";
 import { PortalsShowcase } from "@/components/marketing/PortalsShowcase";
+import { RoleSpotlights } from "@/components/marketing/RoleSpotlights";
+import { InstituteStoryTimeline } from "@/components/marketing/InstituteStoryTimeline";
 import { WebsiteAndMobileShowcase } from "@/components/marketing/WebsiteAndMobileShowcase";
+import { CapabilitiesGrid } from "@/components/marketing/CapabilitiesGrid";
 import { SecurityArchitectureSection } from "@/components/marketing/SecurityArchitectureSection";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { FaqSection } from "@/components/marketing/FaqSection";
@@ -25,7 +27,7 @@ export default async function MarketingHomePage() {
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     description:
-      "Coaching institute management software for admissions, batch attendance, online tests, scholarships, fees, parent portals, and institute websites.",
+      "Coaching institute platform uniting Directors, staff, teachers, students, and parents with admissions, attendance, online tests, fees, and institute websites.",
     offers: plans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
@@ -46,9 +48,11 @@ export default async function MarketingHomePage() {
 
         <main className="flex-1">
           <HeroSection />
-          <CapabilitiesGrid />
           <PortalsShowcase />
+          <RoleSpotlights />
+          <InstituteStoryTimeline />
           <WebsiteAndMobileShowcase />
+          <CapabilitiesGrid />
           <SecurityArchitectureSection />
           <PricingSection plans={plans} />
           <FaqSection />
