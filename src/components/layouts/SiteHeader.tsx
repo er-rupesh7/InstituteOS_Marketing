@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Globe, Layers, Menu, X } from "lucide-react";
+import { Globe, Layers, Menu, X } from "lucide-react";
 import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 import { cn } from "@/lib/utils/cn";
 
@@ -49,11 +49,7 @@ function LanguageSwitcher() {
   );
 }
 
-export function SiteHeader({
-  instituteAppUrl,
-}: {
-  instituteAppUrl: string;
-}) {
+export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { copy } = useMarketingLocale();
 
@@ -103,15 +99,6 @@ export function SiteHeader({
 
           <div className="hidden items-center gap-2 lg:flex">
             <a
-              href={instituteAppUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-semibold whitespace-nowrap text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              {copy.common.instituteLogin}
-              <ArrowUpRight className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-            </a>
-            <a
               href="#demo"
               className="inline-flex min-h-10 items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
@@ -154,15 +141,6 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
-            <a
-              href={instituteAppUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800"
-            >
-              {copy.common.instituteLogin}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
             <a
               href="#demo"
               onClick={() => setMenuOpen(false)}

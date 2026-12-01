@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MarketingLocaleProvider } from "@/components/marketing/MarketingLocaleProvider";
 import { SiteHeader } from "@/components/layouts/SiteHeader";
+import { SiteFooter } from "@/components/layouts/SiteFooter";
 import { HeroSection } from "@/components/marketing/HeroSection";
 import { DirectorCommandSection } from "@/components/marketing/DirectorCommandSection";
 import { ConnectedRolesSection } from "@/components/marketing/ConnectedRolesSection";
@@ -122,13 +123,22 @@ describe("Marketing interactive & bilingual experience", () => {
     expect(screen.getByText("₹19,990")).toBeInTheDocument();
   });
 
-  it("switches between English and Hindi while keeping demo form input intact", () => {
+  it("switches between English and Hindi while keeping demo form input intact and omits generic institute login links", () => {
     render(
       <MarketingLocaleProvider>
-        <SiteHeader instituteAppUrl="http://localhost:3001" />
+        <SiteHeader />
         <HeroSection />
         <DemoInquirySection />
+        <SiteFooter />
       </MarketingLocaleProvider>,
+    );
+
+    expect(
+      screen.queryByRole("link", { name: /Institute Login|Login to Institute/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /CEO Control Center/i })).toHaveAttribute(
+      "href",
+      "/ceo",
     );
 
     expect(

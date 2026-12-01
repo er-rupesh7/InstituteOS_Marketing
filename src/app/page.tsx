@@ -1,4 +1,3 @@
-import { validateEnvironment } from "@/lib/env";
 import { getMarketingPlans } from "@/lib/marketing/plans";
 import { MarketingLocaleProvider } from "@/components/marketing/MarketingLocaleProvider";
 import { SiteHeader } from "@/components/layouts/SiteHeader";
@@ -20,7 +19,6 @@ import { DemoInquirySection } from "@/components/marketing/DemoInquirySection";
 export const dynamic = "force-dynamic";
 
 export default async function MarketingHomePage() {
-  const env = validateEnvironment();
   const { plans } = await getMarketingPlans();
 
   const jsonLd = {
@@ -47,7 +45,7 @@ export default async function MarketingHomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <SiteHeader instituteAppUrl={env.instituteAppUrl} />
+        <SiteHeader />
 
         <main className="flex-1">
           <HeroSection />
@@ -65,7 +63,7 @@ export default async function MarketingHomePage() {
           <DemoInquirySection />
         </main>
 
-        <SiteFooter instituteAppUrl={env.instituteAppUrl} />
+        <SiteFooter />
       </div>
     </MarketingLocaleProvider>
   );

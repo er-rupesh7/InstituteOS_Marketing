@@ -4,11 +4,7 @@ import Link from "next/link";
 import { Layers, ShieldCheck } from "lucide-react";
 import { useMarketingLocale } from "@/components/marketing/MarketingLocaleProvider";
 
-export function SiteFooter({
-  instituteAppUrl,
-}: {
-  instituteAppUrl: string;
-}) {
+export function SiteFooter() {
   const { copy } = useMarketingLocale();
 
   return (
@@ -71,16 +67,6 @@ export function SiteFooter({
               {copy.footer.colAccess}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a
-                  href={instituteAppUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  {copy.common.instituteLogin}
-                </a>
-              </li>
               <li>
                 <a href="#architecture" className="hover:text-white">
                   {copy.security.eyebrow}

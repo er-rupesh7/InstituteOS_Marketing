@@ -17,6 +17,21 @@ test.describe("InstituteOS Marketing Website", () => {
       /\b(PostgreSQL|RLS|RBAC|question_answer_keys|audit_logs|multi-tenant)\b/i,
     );
 
+    // Ensure generic institute login CTA is absent from desktop header & footer while CEO link remains
+    await expect(
+      page.locator("header").getByRole("link", {
+        name: /Institute Login|Login to Institute|इंस्टीट्यूट लॉगिन/i,
+      }),
+    ).toHaveCount(0);
+    await expect(
+      page.locator("footer").getByRole("link", {
+        name: /Institute Login|Login to Institute|इंस्टीट्यूट लॉगिन/i,
+      }),
+    ).toHaveCount(0);
+    await expect(
+      page.locator("footer").getByRole("link", { name: /CEO Control Center/i }),
+    ).toBeVisible();
+
     // Director Command tabs
     await page.getByRole("tab", { name: /Batch Attendance/i }).click();
     await expect(
@@ -93,6 +108,16 @@ test.describe("InstituteOS Marketing Website", () => {
     await menuButton.click();
     await expect(
       page.getByRole("navigation", { name: "Mobile Primary" }),
+    ).toBeVisible();
+    await expect(
+      page.locator("#mobile-primary-nav").getByRole("link", {
+        name: /Institute Login|Login to Institute|इंस्टीट्यूट लॉगिन/i,
+      }),
+    ).toHaveCount(0);
+    await expect(
+      page.locator("#mobile-primary-nav").getByRole("link", {
+        name: /फ्री डेमो बुक करें/i,
+      }),
     ).toBeVisible();
 
     const mobileOverflow = await page.evaluate(

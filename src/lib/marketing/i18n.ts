@@ -4,7 +4,6 @@ export interface MarketingCopy {
   common: {
     brandSubtitle: string;
     scheduleDemo: string;
-    instituteLogin: string;
     languageLabel: string;
     sampleDataBadge: string;
     plannedBadge: string;
@@ -274,7 +273,6 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
     common: {
       brandSubtitle: "Institute Control Platform",
       scheduleDemo: "Schedule a Free Demo",
-      instituteLogin: "Institute Login",
       languageLabel: "Choose language",
       sampleDataBadge: "Demonstration Preview",
       plannedBadge: "Planned",
@@ -926,7 +924,6 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
     common: {
       brandSubtitle: "इंस्टीट्यूट कंट्रोल प्लेटफॉर्म",
       scheduleDemo: "फ्री डेमो बुक करें",
-      instituteLogin: "इंस्टीट्यूट लॉगिन",
       languageLabel: "भाषा चुनें",
       sampleDataBadge: "डेमो प्रीव्यू डेटा",
       plannedBadge: "योजनाबद्ध",
