@@ -32,7 +32,7 @@ export function InstituteStoryTimeline() {
   return (
     <section
       id="workflow"
-      className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24"
+      className="border-b border-slate-200 bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -97,8 +97,8 @@ export function InstituteStoryTimeline() {
           </p>
         </div>
 
-        {/* 10 Connected Workflow Cards */}
-        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {/* 9 Connected Workflow Cards */}
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {wf.steps.map((step, idx) => {
             const isCurrent = idx === activeIndex;
             return (

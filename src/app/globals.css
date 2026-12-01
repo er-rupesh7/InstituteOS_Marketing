@@ -2,9 +2,9 @@
 
 :root {
   --background: #f8fafc;
-  --foreground: #090d16;
+  --foreground: #0b1120;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
+  --surface-alabaster: #f4f5f7;
   --border: #e2e8f0;
   --accent: #4338ca;
   --accent-strong: #3730a3;
@@ -31,42 +31,27 @@ body {
 
 .bg-grid-architectural {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .bg-grid-dark {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Opt-in subtle motion respecting reduced-motion preferences */
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
+    linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-}
-
-.animate-float-slow {
-  transform: translate3d(0, 0, 0);
 }
 
 .animate-reveal-up {
@@ -75,16 +60,11 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animate-float-slow {
-    animation: floatSlow 6s ease-in-out infinite;
-  }
-
   .animate-reveal-up {
     animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-/* Tab underline indicator via border rather than color-only */
 [role="tab"][aria-selected="true"] {
   position: relative;
 }

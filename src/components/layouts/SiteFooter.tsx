@@ -39,13 +39,18 @@ export function SiteFooter({
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#platform" className="hover:text-white">
-                  {copy.nav.features}
+                <a href="#director-command" className="hover:text-white">
+                  {copy.nav.command}
                 </a>
               </li>
               <li>
-                <a href="#portals" className="hover:text-white">
-                  {copy.nav.portals}
+                <a href="#connected-roles" className="hover:text-white">
+                  {copy.nav.connected}
+                </a>
+              </li>
+              <li>
+                <a href="#financial-visibility" className="hover:text-white">
+                  {copy.nav.finance}
                 </a>
               </li>
               <li>

@@ -4,11 +4,14 @@ import { MarketingLocaleProvider } from "@/components/marketing/MarketingLocaleP
 import { SiteHeader } from "@/components/layouts/SiteHeader";
 import { SiteFooter } from "@/components/layouts/SiteFooter";
 import { HeroSection } from "@/components/marketing/HeroSection";
-import { PortalsShowcase } from "@/components/marketing/PortalsShowcase";
-import { RoleSpotlights } from "@/components/marketing/RoleSpotlights";
+import { DirectorCommandSection } from "@/components/marketing/DirectorCommandSection";
+import { ConnectedRolesSection } from "@/components/marketing/ConnectedRolesSection";
+import { FinancialVisibilitySection } from "@/components/marketing/FinancialVisibilitySection";
+import { StaffManagementSection } from "@/components/marketing/StaffManagementSection";
+import { ParentStudentSection } from "@/components/marketing/ParentStudentSection";
+import { TeacherSection } from "@/components/marketing/TeacherSection";
 import { InstituteStoryTimeline } from "@/components/marketing/InstituteStoryTimeline";
 import { WebsiteAndMobileShowcase } from "@/components/marketing/WebsiteAndMobileShowcase";
-import { CapabilitiesGrid } from "@/components/marketing/CapabilitiesGrid";
 import { SecurityArchitectureSection } from "@/components/marketing/SecurityArchitectureSection";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { FaqSection } from "@/components/marketing/FaqSection";
@@ -27,7 +30,7 @@ export default async function MarketingHomePage() {
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     description:
-      "Coaching institute platform uniting Directors, staff, teachers, students, and parents with admissions, attendance, online tests, fees, and institute websites.",
+      "Run your entire coaching institute from one place. Stay in control of admissions, fee collections, batches, attendance, online exams, parent updates, and your institute website.",
     offers: plans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
@@ -38,7 +41,7 @@ export default async function MarketingHomePage() {
 
   return (
     <MarketingLocaleProvider>
-      <div className="flex min-h-screen flex-col bg-slate-50">
+      <div className="flex min-h-screen flex-col bg-[#F4F5F7]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -48,11 +51,14 @@ export default async function MarketingHomePage() {
 
         <main className="flex-1">
           <HeroSection />
-          <PortalsShowcase />
-          <RoleSpotlights />
+          <DirectorCommandSection />
+          <ConnectedRolesSection />
+          <FinancialVisibilitySection />
+          <StaffManagementSection />
+          <ParentStudentSection />
+          <TeacherSection />
           <InstituteStoryTimeline />
           <WebsiteAndMobileShowcase />
-          <CapabilitiesGrid />
           <SecurityArchitectureSection />
           <PricingSection plans={plans} />
           <FaqSection />

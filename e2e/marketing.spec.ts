@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("InstituteOS Marketing Website", () => {
-  test("renders connected product vision, all four portals, workflow story, and zero jargon", async ({
+  test("renders Director-first hero, interactive product sections, 9-step workflow, and zero jargon", async ({
     page,
   }) => {
     await page.goto("/");
 
     await expect(
       page.getByRole("heading", {
-        name: /Your Entire Institute\. Every Person\. One Connected Platform\./i,
+        name: /Your Entire Institute\. Under One Control\./i,
       }),
     ).toBeVisible();
 
@@ -17,20 +17,24 @@ test.describe("InstituteOS Marketing Website", () => {
       /\b(PostgreSQL|RLS|RBAC|question_answer_keys|audit_logs|multi-tenant)\b/i,
     );
 
-    // Switch across all 4 portal tabs
-    await page.getByRole("tab", { name: /Parent Portal/i }).click();
-    await expect(page.getByText(/This Week's Attendance/i)).toBeVisible();
-
-    await page.getByRole("tab", { name: /Student Portal/i }).click();
-    await expect(page.getByText(/Upcoming Online Exam/i)).toBeVisible();
-
-    await page.getByRole("tab", { name: /Teacher Portal/i }).click();
-    await expect(page.getByText(/Quick Batch Attendance/i)).toBeVisible();
-
-    // Check workflow timeline
-    await page.getByText(/Student takes an online test/i).click();
+    // Director Command tabs
+    await page.getByRole("tab", { name: /Batch Attendance/i }).click();
     await expect(
-      page.getByRole("heading", { name: /Student takes an online test/i }),
+      page.getByText(/Monitor daily batch attendance across branches/i),
+    ).toBeVisible();
+
+    // Connected 5-role pipeline
+    await page.getByRole("tab", { name: /Management Team/i }).click();
+    await expect(page.getByText(/Management & Counsellor Desk/i)).toBeVisible();
+
+    // Parent & Student screen toggle
+    await page.getByRole("tab", { name: /Student Portal View/i }).click();
+    await expect(page.getByText(/Online Test Ready/i)).toBeVisible();
+
+    // Check 9-step workflow timeline
+    await page.getByRole("button", { name: /Online Test/i }).click();
+    await expect(
+      page.getByRole("heading", { name: "Online Test" }),
     ).toBeVisible();
 
     // Verify no horizontal overflow on desktop (1366px)
@@ -46,27 +50,27 @@ test.describe("InstituteOS Marketing Website", () => {
     await page.goto("/");
 
     await page.getByLabel(/Your Full Name/i).fill("Dr. Meera Deshmukh");
-    await page.getByLabel(/Coaching Institute Name/i).fill("Navodaya Academy");
+    await page.getByLabel(/Institute \/ School Name/i).fill("Navodaya Academy");
 
     await page.getByRole("button", { name: "हिन्दी" }).click();
 
     await expect(
       page.getByRole("heading", {
-        name: /आपका पूरा इंस्टीट्यूट। हर व्यक्ति। एक ही प्लेटफॉर्म।/i,
+        name: /आपका पूरा इंस्टीट्यूट। पूरी तरह आपके कंट्रोल में।/i,
       }),
     ).toBeVisible();
 
     await expect(page.getByLabel(/आपका पूरा नाम/i)).toHaveValue(
       "Dr. Meera Deshmukh",
     );
-    await expect(page.getByLabel(/कोचिंग इंस्टीट्यूट का नाम/i)).toHaveValue(
+    await expect(page.getByLabel(/इंस्टीट्यूट \/ स्कूल का नाम/i)).toHaveValue(
       "Navodaya Academy",
     );
 
     await page.getByRole("button", { name: "English" }).click();
     await expect(
       page.getByRole("heading", {
-        name: /Your Entire Institute\. Every Person\. One Connected Platform\./i,
+        name: /Your Entire Institute\. Under One Control\./i,
       }),
     ).toBeVisible();
   });
@@ -80,14 +84,16 @@ test.describe("InstituteOS Marketing Website", () => {
     await page.getByRole("button", { name: "हिन्दी" }).click();
     await expect(
       page.getByRole("heading", {
-        name: /आपका पूरा इंस्टीट्यूट। हर व्यक्ति। एक ही प्लेटफॉर्म।/i,
+        name: /आपका पूरा इंस्टीट्यूट। पूरी तरह आपके कंट्रोल में।/i,
       }),
     ).toBeVisible();
 
     const menuButton = page.getByRole("button", { name: /मेनू खोलें/i });
     await expect(menuButton).toBeVisible();
     await menuButton.click();
-    await expect(page.getByRole("navigation", { name: "Mobile Primary" })).toBeVisible();
+    await expect(
+      page.getByRole("navigation", { name: "Mobile Primary" }),
+    ).toBeVisible();
 
     const mobileOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -111,9 +117,9 @@ test.describe("InstituteOS Marketing Website", () => {
 
     await page.getByLabel(/Your Full Name/i).fill("Dr. Meera Deshmukh");
     await page
-      .getByLabel(/Coaching Institute Name/i)
+      .getByLabel(/Institute \/ School Name/i)
       .fill("Navodaya Science Institute");
-    await page.getByLabel(/Email Address/i).fill("director@navodaya.in");
+    await page.getByLabel(/Work Email/i).fill("director@navodaya.in");
     await page.getByLabel(/Mobile \/ WhatsApp Number/i).fill("+919800001234");
     await page
       .locator("form")

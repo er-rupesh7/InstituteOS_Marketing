@@ -8,12 +8,12 @@ export interface MarketingCopy {
     languageLabel: string;
     sampleDataBadge: string;
     plannedBadge: string;
-    liveBadge: string;
+    availableBadge: string;
   };
   nav: {
-    portals: string;
-    workflow: string;
-    features: string;
+    command: string;
+    connected: string;
+    finance: string;
     pricing: string;
     faqs: string;
     openMenu: string;
@@ -25,133 +25,135 @@ export interface MarketingCopy {
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
-    roleChips: { id: string; label: string; summary: string }[];
-    previewWindowTitle: string;
-    previewSummaryMetrics: {
-      label: string;
-      value: string;
-      note: string;
-    }[];
-    previewFeedTitle: string;
-    previewFeedRows: { role: string; text: string; badge: string }[];
+    photoAlt: string;
+    photoCaptionTitle: string;
+    photoCaptionSub: string;
+    browserTitle: string;
+    sidebarItems: string[];
+    kpis: { label: string; value: string; note: string }[];
+    chartTitle: string;
+    chartMonths: { label: string; value: number }[];
+    feedTitle: string;
+    feedRows: { actor: string; detail: string; time: string }[];
   };
-  portals: {
+  directorCommand: {
     eyebrow: string;
     heading: string;
     subheading: string;
-    items: {
-      id: "director" | "parent" | "student" | "teacher";
-      tabLabel: string;
-      screenTitle: string;
-      screenSubtitle: string;
-      coreMessage: string;
-      supportingText: string;
-      highlights: { text: string; planned?: boolean }[];
+    photoCaption: string;
+    bullets: string[];
+    tabs: {
+      id: "admissions" | "attendance" | "scholarships" | "branches";
+      label: string;
+      calloutTitle: string;
+      calloutDetail: string;
+      rows: { col1: string; col2: string; col3: string; badge: string }[];
     }[];
-    directorMock: {
-      kpis: { label: string; value: string; delta: string }[];
-      chartTitle: string;
-      chartMonths: { label: string; collected: number; pending: number }[];
-      collectedLegend: string;
-      pendingLegend: string;
-      staffTitle: string;
-      staffRows: {
-        name: string;
-        role: string;
-        duty: string;
-        attendance: string;
-        planned?: boolean;
-      }[];
-      employeeAttendanceTitle: string;
-      employeeAttendanceNote: string;
-    };
-    parentMock: {
-      studentHeader: string;
-      batchLabel: string;
-      attendanceTitle: string;
-      attendanceSummary: string;
-      attendanceDays: { day: string; status: "P" | "A" }[];
-      testTitle: string;
-      testRows: { test: string; score: string; trend: string }[];
-      remarkTitle: string;
-      remarkText: string;
-      remarkAuthor: string;
-      homeworkTitle: string;
-      homeworkRows: { title: string; status: string }[];
-      feeTitle: string;
-      feeAmount: string;
-      feeStatus: string;
-      feeAction: string;
-    };
-    studentMock: {
-      greeting: string;
-      levelPill: string;
-      resultsTitle: string;
-      resultsChart: { label: string; pct: number }[];
-      upcomingTestTitle: string;
-      upcomingTestName: string;
-      upcomingTestMeta: string;
-      upcomingTestTimer: string;
-      homeworkTitle: string;
-      homeworkItems: { task: string; due: string }[];
-      doubtTitle: string;
-      doubtQuestion: string;
-      doubtReply: string;
-      competitionTitle: string;
-      competitionRows: { rank: string; name: string; score: string }[];
-    };
-    teacherMock: {
-      headerTitle: string;
-      batches: string[];
-      attendanceTitle: string;
-      attendanceAction: string;
-      attendanceStudents: { name: string; status: string }[];
-      attentionTitle: string;
-      attentionRows: { student: string; topic: string; action: string }[];
-      homeworkTitle: string;
-      homeworkText: string;
-      doubtTitle: string;
-      doubtText: string;
-    };
   };
-  spotlights: {
+  connectedRoles: {
     eyebrow: string;
     heading: string;
-    director: {
-      badge: string;
+    subheading: string;
+    roles: {
+      id: "director" | "management" | "teacher" | "student" | "parent";
       title: string;
-      subtitle: string;
-      groups: {
-        heading: string;
-        planned?: boolean;
-        points: { text: string; planned?: boolean }[];
-      }[];
+      roleTag: string;
+      summary: string;
+      screenTitle: string;
+      actions: string[];
+      previewRows: { title: string; detail: string; status: string }[];
+    }[];
+  };
+  finance: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    bullets: string[];
+    windowTitle: string;
+    cards: { label: string; value: string; sub: string }[];
+    chartTitle: string;
+    months: { label: string; paid: number; pending: number }[];
+    paidLegend: string;
+    pendingLegend: string;
+    queueTitle: string;
+    queueRows: {
+      student: string;
+      installment: string;
+      ref: string;
+      amount: string;
+      status: string;
+    }[];
+  };
+  staff: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    bullets: string[];
+    windowTitle: string;
+    addButtonLabel: string;
+    columns: [string, string, string, string];
+    rows: {
+      name: string;
+      role: string;
+      responsibility: string;
+      branch: string;
+      status: string;
+    }[];
+  };
+  parentStudent: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    photoAlt: string;
+    photoCaption: string;
+    parentTab: string;
+    studentTab: string;
+    parentScreen: {
+      header: string;
+      sub: string;
+      attendanceLabel: string;
+      attendanceSummary: string;
+      days: { day: string; status: "P" | "A" }[];
+      marksTitle: string;
+      marks: { exam: string; score: string; trend: string }[];
+      remarkTitle: string;
+      remarkQuote: string;
+      remarkBy: string;
+      homeworkTitle: string;
+      homeworks: { name: string; state: string }[];
+      feeTitle: string;
+      feeDetail: string;
+      feePaid: string;
     };
-    parent: {
+    studentScreen: {
+      header: string;
       badge: string;
-      title: string;
-      quote: string;
-      groups: {
-        heading: string;
-        points: { text: string; planned?: boolean }[];
-      }[];
+      examCardTitle: string;
+      examCardName: string;
+      examCardMeta: string;
+      progressTitle: string;
+      scores: { label: string; pct: number }[];
+      practiceTitle: string;
+      practices: { name: string; tag: string }[];
+      noteTitle: string;
+      noteText: string;
     };
-    student: {
-      badge: string;
-      title: string;
-      quote: string;
-      groups: {
-        heading: string;
-        planned?: boolean;
-        points: { text: string; planned?: boolean }[];
-      }[];
-    };
-    teacher: {
-      badge: string;
-      title: string;
-      quote: string;
-      points: { text: string; planned?: boolean }[];
-    };
+  };
+  teacher: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    photoAlt: string;
+    photoCaption: string;
+    bullets: string[];
+    windowTitle: string;
+    batches: string[];
+    attendanceTitle: string;
+    attendanceList: { name: string; status: string }[];
+    dppTitle: string;
+    dppSummary: string;
+    remedialTitle: string;
+    remedialRows: { name: string; gap: string; plan: string }[];
   };
   workflow: {
     eyebrow: string;
@@ -184,23 +186,7 @@ export interface MarketingCopy {
       heroSubtitle: string;
     }[];
     websiteBlocks: { title: string; desc: string }[];
-    mobileBadge: string;
-    mobileHeading: string;
-    mobileDescription: string;
-    phoneHeaderSub: string;
-    phoneHeaderTitle: string;
-    phoneCards: { label: string; title: string }[];
-  };
-  capabilities: {
-    eyebrow: string;
-    heading: string;
-    subheading: string;
-    items: {
-      title: string;
-      tag: string;
-      description: string;
-      planned?: boolean;
-    }[];
+    mobileLabel: string;
   };
   security: {
     eyebrow: string;
@@ -286,208 +272,329 @@ export interface MarketingCopy {
 export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
   en: {
     common: {
-      brandSubtitle: "Coaching Institute Platform",
+      brandSubtitle: "Institute Control Platform",
       scheduleDemo: "Schedule a Free Demo",
       instituteLogin: "Institute Login",
       languageLabel: "Choose language",
       sampleDataBadge: "Demonstration Preview",
-      plannedBadge: "Planned Feature",
-      liveBadge: "Available",
+      plannedBadge: "Planned",
+      availableBadge: "Available",
     },
     nav: {
-      portals: "4 Portals",
-      workflow: "Daily Workflow",
-      features: "Capabilities",
+      command: "Director Control",
+      connected: "5 Roles",
+      finance: "Fee Tracking",
       pricing: "Pricing",
       faqs: "FAQs",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
     },
     hero: {
-      badge: "Built for Indian Coaching Institutes",
-      headline: "Your Entire Institute. Every Person. One Connected Platform.",
+      badge: "For Coaching Institutes & Schools",
+      headline: "Your Entire Institute. Under One Control.",
       subheadline:
-        "Admissions, staff management, student attendance, fees, online examinations, parent updates and student performance — bring everything together in one simple platform.",
+        "Manage students, staff, attendance, fees and academic operations from one connected platform. Spend less time coordinating and more time growing your institute.",
       primaryCta: "Schedule a Free Demo",
-      secondaryCta: "Explore the 4 Portals",
-      roleChips: [
-        {
-          id: "director",
-          label: "Director",
-          summary: "Controls staff, admissions, fees & branch reports",
-        },
-        {
-          id: "parent",
-          label: "Parent",
-          summary: "Sees attendance, test marks, homework & fees",
-        },
-        {
-          id: "student",
-          label: "Student",
-          summary: "Takes tests, tracks weak topics & competes",
-        },
-        {
-          id: "teacher",
-          label: "Teacher",
-          summary: "Marks attendance, assigns practice & guides batches",
-        },
+      secondaryCta: "See Director Command Center",
+      photoAlt: "Coaching institute Director reviewing institute operations at his office desk",
+      photoCaptionTitle: "Built for Institute Directors",
+      photoCaptionSub: "Clear visibility without chasing registers or staff",
+      browserTitle: "apex-academy.instituteos.app — Director Overview",
+      sidebarItems: [
+        "Overview",
+        "Admissions",
+        "Batches & Attendance",
+        "Fees & UPI",
+        "Online Tests",
+        "Staff & Roles",
+        "Website",
       ],
-      previewWindowTitle: "apex-academy.instituteos.app — Connected Institute Overview",
-      previewSummaryMetrics: [
-        { label: "Total Students", value: "486", note: "Across 8 active batches" },
-        { label: "Today's Attendance", value: "93%", note: "Marked by batch teachers" },
-        { label: "Fee Collection", value: "₹6.4L", note: "₹1.1L pending reminders" },
-        { label: "Staff Present", value: "14 / 15", note: "12 teachers · 3 staff" },
+      kpis: [
+        { label: "Total Students", value: "486", note: "8 active batches" },
+        { label: "Today's Attendance", value: "93.2%", note: "Marked by faculty" },
+        { label: "Fees Collected", value: "₹6,42,000", note: "84.9% of billed dues" },
+        { label: "Pending Dues", value: "₹1,14,000", note: "42 parent reminders" },
       ],
-      previewFeedTitle: "Live Institute Activity Across Roles",
-      previewFeedRows: [
+      chartTitle: "Monthly Fee Collection Trend (Sample Workspace)",
+      chartMonths: [
+        { label: "Jul", value: 52 },
+        { label: "Aug", value: 64 },
+        { label: "Sep", value: 73 },
+        { label: "Oct", value: 84 },
+        { label: "Nov", value: 92 },
+      ],
+      feedTitle: "Operational Updates",
+      feedRows: [
+        { actor: "Admissions", detail: "5 new enquiries assigned to counsellors", time: "10m ago" },
+        { actor: "Fee Desk", detail: "Term 2 UPI payment verified & receipt issued", time: "24m ago" },
+        { actor: "Physics Batch A", detail: "Morning attendance marked (41 / 43 present)", time: "1h ago" },
+      ],
+    },
+    directorCommand: {
+      eyebrow: "The Director's Command Center",
+      heading: "Know What's Happening Across Your Institute. Without Chasing Updates.",
+      subheading:
+        "Stop asking three different staff members for today's attendance, new admissions, and pending fees. Inspect every key operation in one organized screen.",
+      photoCaption: "One clear view of admissions, attendance, staff duties, and institute revenue.",
+      bullets: [
+        "See total student strength, active batches, and new admission stages immediately.",
+        "Track daily attendance, fee collections, and pending parent payments without paper registers.",
+        "Approve merit scholarships and publish website updates with complete accountability.",
+      ],
+      tabs: [
         {
-          role: "Admission Staff",
-          text: "New enquiry follow-up scheduled for JEE 2-Year Batch",
-          badge: "Admissions",
+          id: "admissions",
+          label: "Strength & Admissions",
+          calloutTitle: "Track every enquiry from website form to enrolled student",
+          calloutDetail:
+            "Counsellors log follow-ups, schedule admission tests, and convert enquiries straight into batches.",
+          rows: [
+            { col1: "Aarav Verma", col2: "JEE 2-Year", col3: "Test Scheduled", badge: "ENQ-2026-041" },
+            { col1: "Ananya Patil", col2: "NEET Target", col3: "Scholarship Offered", badge: "ENQ-2026-042" },
+            { col1: "Kabir Joshi", col2: "Class 10 Foundation", col3: "Enrolled", badge: "ADM-1084" },
+          ],
         },
         {
-          role: "Teacher",
-          text: "Morning Physics attendance saved & practice sheet assigned",
-          badge: "Classroom",
+          id: "attendance",
+          label: "Batch Attendance",
+          calloutTitle: "Monitor daily batch attendance across branches",
+          calloutDetail:
+            "Faculty mark session attendance in seconds while Directors and parents see presence immediately.",
+          rows: [
+            { col1: "JEE Morning A", col2: "Main Campus", col3: "41 / 43 Present", badge: "95.3%" },
+            { col1: "NEET Target B", col2: "Main Campus", col3: "36 / 39 Present", badge: "92.3%" },
+            { col1: "Class 9 Foundation", col2: "West Branch", col3: "28 / 31 Present", badge: "90.3%" },
+          ],
         },
         {
-          role: "Student",
-          text: "Completed Sunday Mock Test · Score & weak topics ready",
-          badge: "Exam",
+          id: "scholarships",
+          label: "Scholarships & Leveling",
+          calloutTitle: "Approve merit fee waivers before invoices update",
+          calloutDetail:
+            "Automatic placement bands (A+ to D) and scholarship slabs require Director sign-off.",
+          rows: [
+            { col1: "Meera Kulkarni", col2: "96% Entrance Score", col3: "Merit Platinum (75%)", badge: "Approved" },
+            { col1: "Rohan Nair", col2: "88% Entrance Score", col3: "Merit Gold (50%)", badge: "Pending Review" },
+            { col1: "Diya Shah", col2: "79% Entrance Score", col3: "Merit Silver (25%)", badge: "Approved" },
+          ],
         },
         {
-          role: "Parent",
-          text: "Received attendance alert & submitted Term 2 UPI reference",
-          badge: "Parent Update",
+          id: "branches",
+          label: "Branches & Notices",
+          calloutTitle: "Keep every branch aligned with shared notices",
+          calloutDetail:
+            "Publish admission announcements, holiday alerts, and scholarship dates across campuses.",
+          rows: [
+            { col1: "Main Campus", col2: "12 Batches", col3: "340 Students", badge: "Active" },
+            { col1: "West Branch", col2: "5 Batches", col3: "146 Students", badge: "Active" },
+            { col1: "Sunday Scholarship Test", col2: "All Campuses", col3: "Published to Website", badge: "Live" },
+          ],
         },
       ],
     },
-    portals: {
-      eyebrow: "4 Dedicated Experiences",
-      heading: "See what everyone in your institute can do inside InstituteOS",
+    connectedRoles: {
+      eyebrow: "Your Institute, Finally Connected",
+      heading: "Five dedicated portals working together automatically",
       subheading:
-        "Switch between the four portals below to preview the real daily tools designed for Directors, Parents, Students, and Teachers.",
-      items: [
+        "When your management desk enrolls a student or a teacher saves attendance and marks, everyone who needs to know sees the update immediately.",
+      roles: [
         {
           id: "director",
-          tabLabel: "Director Portal",
-          screenTitle: "Director Control Screen",
-          screenSubtitle: "Complete institute health without chasing registers",
-          coreMessage:
-            "Understand your admissions, staff duties, attendance, and fees in one glance.",
-          supportingText:
-            "Assign attendance and admission responsibilities to specific employees, monitor fee collections vs pending dues, send parent reminders, and review batch performance.",
-          highlights: [
-            { text: "Add employees, teachers & counsellors and assign clear duties" },
-            { text: "Monitor total students, new admissions, fees collected & pending dues" },
-            { text: "Manage batches, classes, announcements & scholarship approvals" },
-            {
-              text: "Location & camera-photo employee attendance verification",
-              planned: true,
-            },
+          title: "Director",
+          roleTag: "Full Oversight",
+          summary: "Controls branches, fee approvals, scholarships & staff roles",
+          screenTitle: "Director Control Portal",
+          actions: [
+            "Monitor strength, collections, and branch operations",
+            "Approve merit scholarships and website updates",
+            "Assign clear responsibilities to staff & teachers",
+          ],
+          previewRows: [
+            { title: "Institute Overview", detail: "486 students · ₹6.42L collected", status: "Live" },
+            { title: "Scholarship Queue", detail: "2 merit slabs awaiting Director sign-off", status: "Review" },
+            { title: "Website Version", detail: "Courses, faculty & approved toppers published", status: "Published" },
           ],
         },
         {
-          id: "parent",
-          tabLabel: "Parent Portal",
-          screenTitle: "Parent Progress Screen",
-          screenSubtitle: "Everything about your child on your phone",
-          coreMessage:
-            "Know how your child is doing — even when you are not at the institute.",
-          supportingText:
-            "Parents see daily attendance, repeated absences, test-by-test progress, homework completion, teacher remarks, and fee reminders from home.",
-          highlights: [
-            { text: "Check daily present/absent status and spot repeated absences early" },
-            { text: "Track test marks over time, subject progress & teacher remarks" },
-            { text: "View assigned, submitted, and pending homework status" },
-            { text: "Get fee reminders, submit UPI payment details & view receipts" },
+          id: "management",
+          title: "Management Team",
+          roleTag: "Operations & CRM",
+          summary: "Handles enquiries, admissions, and fee verification",
+          screenTitle: "Management & Counsellor Desk",
+          actions: [
+            "Follow up on website enquiries with tracking codes",
+            "Convert admitted students into batches & fee plans",
+            "Verify student UPI / bank references and issue receipts",
           ],
-        },
-        {
-          id: "student",
-          tabLabel: "Student Portal",
-          screenTitle: "Student Learning & Exam Screen",
-          screenSubtitle: "Built for active practice, testing, and growth",
-          coreMessage: "Study. Take Tests. Track Your Progress. Compete. Improve.",
-          supportingText:
-            "Students attempt timed and camera-monitored online tests, compare scores over time, fix weak topics, interact with teachers, and join institute competitions.",
-          highlights: [
-            { text: "Take timed online exams (with camera monitoring when enabled)" },
-            { text: "Compare current test marks with previous exams & spot weak topics" },
-            { text: "Access homework & daily practice sheets in one place" },
-            {
-              text: "Ask teachers doubts & join competitive tests with leaderboards",
-              planned: true,
-            },
+          previewRows: [
+            { title: "Enquiry Pipeline", detail: "18 active leads · 5 tests scheduled", status: "Active" },
+            { title: "UPI Verification", detail: "UTR 432910884122 checked against invoice", status: "Verified" },
+            { title: "Guardian Consent", detail: "Proctoring & result consent recorded", status: "Saved" },
           ],
         },
         {
           id: "teacher",
-          tabLabel: "Teacher Portal",
-          screenTitle: "Teacher Classroom Screen",
-          screenSubtitle: "Organized daily teaching without register headaches",
-          coreMessage:
-            "Spend less time managing registers and more time helping students learn.",
-          supportingText:
-            "Mark daily batch attendance in seconds, assign practice sheets, conduct online tests, write individual student remarks, and identify learners who need extra help.",
-          highlights: [
-            { text: "Mark student attendance and manage assigned batches effortlessly" },
-            { text: "Create online tests, assign homework & review performance" },
-            { text: "Spot weak students early, add remarks & update parents" },
-            { text: "Reply to student academic doubts directly", planned: true },
+          title: "Teachers",
+          roleTag: "Classroom & Exams",
+          summary: "Marks attendance, assigns DPPs, and creates tests",
+          screenTitle: "Faculty Workspace",
+          actions: [
+            "Mark daily batch attendance in one click",
+            "Build subject/topic question banks & timed exams",
+            "Assign practice sheets (DPPs) and remedial plans",
+          ],
+          previewRows: [
+            { title: "Batch Attendance", detail: "JEE Morning A saved in 20 seconds", status: "Done" },
+            { title: "Question Bank", detail: "Physics & Chemistry items tagged by topic", status: "Ready" },
+            { title: "Remedial Plan", detail: "Extra Kinematics practice sent to weak cohort", status: "Assigned" },
+          ],
+        },
+        {
+          id: "student",
+          title: "Students",
+          roleTag: "Tests & Growth",
+          summary: "Takes online tests, views scorecards & practices",
+          screenTitle: "Student Learning Portal",
+          actions: [
+            "Attempt timed tests with protected answer keys",
+            "Inspect topic-wise score breakdowns & batch level",
+            "Complete assigned DPPs and check fee receipts",
+          ],
+          previewRows: [
+            { title: "Sunday Mock Test", detail: "90 mins · Camera monitoring enabled", status: "Open" },
+            { title: "Score & Level", detail: "Level A · Weak topics highlighted", status: "Updated" },
+            { title: "Daily Practice (DPP)", detail: "Organic Chemistry Sheet #11 due tonight", status: "Pending" },
+          ],
+        },
+        {
+          id: "parent",
+          title: "Parents",
+          roleTag: "Home Visibility",
+          summary: "Checks attendance, marks, and pays fees from home",
+          screenTitle: "Parent Portal",
+          actions: [
+            "Log in securely via mobile OTP linked to their child",
+            "Check daily attendance, exam scores & fee dues",
+            "Submit UPI payment proof and manage consent",
+          ],
+          previewRows: [
+            { title: "Attendance Alert", detail: "Present in today's morning Physics batch", status: "Present" },
+            { title: "Test Result", detail: "84 / 100 in Physics Unit Test 3 (+9%)", status: "Viewed" },
+            { title: "Term 2 Fee", detail: "Direct UPI reference submitted", status: "Receipt Ready" },
           ],
         },
       ],
-      directorMock: {
-        kpis: [
-          { label: "Total Students", value: "486", delta: "+38 this month" },
-          { label: "Fees Collected", value: "₹6,42,000", delta: "85% of target" },
-          { label: "Pending Fees", value: "₹1,14,000", delta: "42 reminders sent" },
-          { label: "Daily Attendance", value: "93.2%", delta: "8 batches marked" },
-        ],
-        chartTitle: "Monthly Fee Collection vs Pending Dues",
-        chartMonths: [
-          { label: "Jul", collected: 68, pending: 22 },
-          { label: "Aug", collected: 74, pending: 18 },
-          { label: "Sep", collected: 80, pending: 16 },
-          { label: "Oct", collected: 88, pending: 14 },
-          { label: "Nov", collected: 92, pending: 12 },
-        ],
-        collectedLegend: "Collected",
-        pendingLegend: "Pending",
-        staffTitle: "Staff Responsibilities & Attendance",
-        staffRows: [
-          {
-            name: "Prof. Arvind Deshmukh",
-            role: "Senior Physics Teacher",
-            duty: "JEE Batch A & B · Mock Tests",
-            attendance: "Marked at campus · 08:15 AM",
-          },
-          {
-            name: "Sneha Kulkarni",
-            role: "Admission & Office Staff",
-            duty: "Enquiry Follow-Ups & Fee Receipts",
-            attendance: "Marked at campus · 09:02 AM",
-          },
-          {
-            name: "Rohan Patil",
-            role: "Attendance Coordinator",
-            duty: "Morning & Evening Batch Attendance",
-            attendance: "Location + Photo Check",
-            planned: true,
-          },
-        ],
-        employeeAttendanceTitle: "Location & Camera Employee Attendance",
-        employeeAttendanceNote:
-          "Staff capture a time-stamped campus photo so Directors can verify physical presence.",
-      },
-      parentMock: {
-        studentHeader: "Aarav Sharma · Class 11 JEE Batch",
-        batchLabel: "Morning Batch · Main Campus",
-        attendanceTitle: "This Week's Attendance",
-        attendanceSummary: "5 of 6 days present (Mon–Sat)",
-        attendanceDays: [
+    },
+    finance: {
+      eyebrow: "Complete Financial Visibility",
+      heading: "Know Your Numbers. Stay Ahead of Your Collections.",
+      subheading:
+        "See exactly how much fee is collected, how much is pending, and which UPI or bank payments are waiting for verification — with zero payment gateway commission.",
+      bullets: [
+        "Set course fee plans and multi-installment schedules per student.",
+        "Collect directly into your institute UPI ID or bank account and check duplicate UTR references automatically.",
+        "Track collection trends, upcoming due dates, and issue verified receipts.",
+      ],
+      windowTitle: "Financial & Fee Collection Overview",
+      cards: [
+        { label: "Total Fee Collection", value: "₹6,42,000", sub: "Across 148 invoices" },
+        { label: "Pending Dues", value: "₹1,14,000", sub: "24 upcoming installments" },
+        { label: "Collection Rate", value: "84.9%", sub: "+6.2% vs last month" },
+      ],
+      chartTitle: "Paid vs Pending Collections (Monthly Trend)",
+      months: [
+        { label: "Jul", paid: 66, pending: 24 },
+        { label: "Aug", paid: 72, pending: 20 },
+        { label: "Sep", paid: 78, pending: 17 },
+        { label: "Oct", paid: 85, pending: 14 },
+        { label: "Nov", paid: 92, pending: 11 },
+      ],
+      paidLegend: "Collected",
+      pendingLegend: "Pending",
+      queueTitle: "Recent Payment Verification Ledger",
+      queueRows: [
+        {
+          student: "Aarav Sharma",
+          installment: "Term 2 · Arjuna JEE",
+          ref: "UPI Ref 432910884122",
+          amount: "₹25,000",
+          status: "Pending Check",
+        },
+        {
+          student: "Ananya Patil",
+          installment: "Admission · Sankalp NEET",
+          ref: "NEFT Ref HDFC902184",
+          amount: "₹45,000",
+          status: "Receipt Issued",
+        },
+        {
+          student: "Kabir Joshi",
+          installment: "Term 1 · Foundation",
+          ref: "UPI Ref 432901129844",
+          amount: "₹18,000",
+          status: "Receipt Issued",
+        },
+      ],
+    },
+    staff: {
+      eyebrow: "Keep Your Team Organized",
+      heading: "Assign clear responsibilities to every staff member and teacher",
+      subheading:
+        "Directors can invite teachers, counsellors, and office managers into dedicated roles — so everyone knows what they own without verbal chasing.",
+      bullets: [
+        "Invite staff and Directors via secure email setup links — no shared passwords.",
+        "Assign separate roles: Director, Management, Counsellor, and Teacher.",
+        "Scope staff to specific branches so multi-campus operations stay organized.",
+      ],
+      windowTitle: "Staff & Role Responsibility Directory",
+      addButtonLabel: "Role-Scoped Access",
+      columns: ["Staff Member", "Assigned Role", "Primary Ownership", "Branch & Status"],
+      rows: [
+        {
+          name: "Prof. Arvind Deshmukh",
+          role: "Teacher",
+          responsibility: "Physics Batches · Tests & DPPs",
+          branch: "Main Campus · Active",
+          status: "Active",
+        },
+        {
+          name: "Sneha Kulkarni",
+          role: "Counsellor",
+          responsibility: "Admissions CRM & Enquiry Follow-ups",
+          branch: "Main Campus · Active",
+          status: "Active",
+        },
+        {
+          name: "Vikram Joshi",
+          role: "Management",
+          responsibility: "Fee Invoices & UPI Verification",
+          branch: "Main Campus · Active",
+          status: "Active",
+        },
+        {
+          name: "Dr. Meera Deshmukh",
+          role: "Director",
+          responsibility: "Branch Oversight & Scholarships",
+          branch: "West Branch · Invited",
+          status: "Invited",
+        },
+      ],
+    },
+    parentStudent: {
+      eyebrow: "Parents Stay Informed. Students Stay Accountable.",
+      heading: "Give families total clarity from home — without daily phone calls",
+      subheading:
+        "Parents see attendance, test performance, homework, and fee receipts in seconds, while students focus on tests and weak-topic improvement.",
+      photoAlt: "Indian parent and teenage student reviewing academic progress together at home",
+      photoCaption: "Transparent progress at home builds long-term trust with families.",
+      parentTab: "Parent Portal View",
+      studentTab: "Student Portal View",
+      parentScreen: {
+        header: "Aarav Sharma · Class 11 JEE",
+        sub: "Morning Batch · Main Campus",
+        attendanceLabel: "This Week's Attendance",
+        attendanceSummary: "5 of 6 days present",
+        days: [
           { day: "Mon", status: "P" },
           { day: "Tue", status: "P" },
           { day: "Wed", status: "A" },
@@ -495,285 +602,146 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           { day: "Fri", status: "P" },
           { day: "Sat", status: "P" },
         ],
-        testTitle: "Recent Test Progress",
-        testRows: [
-          { test: "Physics Unit Test 3", score: "84 / 100", trend: "+9% vs last test" },
-          { test: "Chemistry Mock 2", score: "78 / 100", trend: "+4% vs last test" },
-          { test: "Maths Weekly Quiz", score: "71 / 100", trend: "Needs revision in Calculus" },
+        marksTitle: "Recent Test Results",
+        marks: [
+          { exam: "Physics Unit Test 3", score: "84 / 100", trend: "+9% vs last" },
+          { exam: "Chemistry Mock 2", score: "78 / 100", trend: "+4% vs last" },
         ],
-        remarkTitle: "Teacher Remark",
-        remarkText:
-          "\"Aarav's Mechanics speed improved this week. Complete the 20 Calculus practice questions before Saturday.\"",
-        remarkAuthor: "Prof. Arvind Deshmukh · Physics Mentor",
-        homeworkTitle: "Homework Status",
-        homeworkRows: [
-          { title: "Physics Sheet #14 — Kinematics", status: "Submitted" },
-          { title: "Maths Practice — Limits & Continuity", status: "Pending" },
+        remarkTitle: "Academic Note",
+        remarkQuote:
+          "\"Mechanics speed improved this week. Focus next on Calculus practice sheets.\"",
+        remarkBy: "Physics Faculty",
+        homeworkTitle: "Practice Sheets (DPPs)",
+        homeworks: [
+          { name: "Kinematics Sheet #14", state: "Submitted" },
+          { name: "Calculus Revision #4", state: "Pending" },
         ],
-        feeTitle: "Fee Status",
-        feeAmount: "Term 2 Installment: ₹25,000",
-        feeStatus: "Reminder sent · Pay via institute UPI",
-        feeAction: "Paid Term 1 (₹30,000) · Receipt Ready",
+        feeTitle: "Fee Updates",
+        feeDetail: "Term 2 Due: ₹25,000 · Pay via institute UPI",
+        feePaid: "Term 1 (₹30,000) Paid · Receipt Available",
       },
-      studentMock: {
-        greeting: "Welcome back, Aarav · Level A",
-        levelPill: "Target: JEE Main & Advanced",
-        resultsTitle: "Your Score Improvement",
-        resultsChart: [
+      studentScreen: {
+        header: "Aarav Sharma · Placement Level A",
+        badge: "JEE Main & Advanced",
+        examCardTitle: "Online Test Ready",
+        examCardName: "Physics & Chemistry Combined Mock",
+        examCardMeta: "90 Mins · Camera & Focus Monitoring Active",
+        progressTitle: "Score Improvement Over Time",
+        scores: [
           { label: "Test 1", pct: 64 },
           { label: "Test 2", pct: 71 },
           { label: "Test 3", pct: 76 },
           { label: "Test 4", pct: 84 },
         ],
-        upcomingTestTitle: "Upcoming Online Exam",
-        upcomingTestName: "All-Batch Physics & Chemistry Mock",
-        upcomingTestMeta: "90 Mins · Camera Monitoring Enabled",
-        upcomingTestTimer: "Starts in 02h : 15m",
-        homeworkTitle: "Pending Homework & Practice",
-        homeworkItems: [
-          { task: "Calculus Weak-Topic Practice Sheet", due: "Due Today" },
-          { task: "Organic Mechanisms DPP #11", due: "Due Tomorrow" },
+        practiceTitle: "Targeted Weak-Topic Practice",
+        practices: [
+          { name: "Rotational Mechanics Drill", tag: "Remedial Plan" },
+          { name: "Organic Mechanisms DPP #11", tag: "Assigned" },
         ],
-        doubtTitle: "Ask Teacher a Doubt",
-        doubtQuestion: "How do I find tension when two blocks accelerate on a wedge?",
-        doubtReply: "Teacher reply: Draw separate free-body diagrams along the incline...",
-        competitionTitle: "Institute Competition Leaderboard",
-        competitionRows: [
-          { rank: "#1", name: "Ananya Verma", score: "276 / 300" },
-          { rank: "#2", name: "Aarav Sharma (You)", score: "268 / 300" },
-          { rank: "#3", name: "Karan Joshi", score: "261 / 300" },
-        ],
-      },
-      teacherMock: {
-        headerTitle: "Today's Faculty Workspace",
-        batches: ["JEE Morning A", "NEET Target B", "Class 10 Foundation"],
-        attendanceTitle: "Quick Batch Attendance · JEE Morning A",
-        attendanceAction: "Save Attendance (1 Click)",
-        attendanceStudents: [
-          { name: "Aarav Sharma", status: "Present" },
-          { name: "Diya Patel", status: "Present" },
-          { name: "Kabir Mehta", status: "Absent (Parent Notified)" },
-        ],
-        attentionTitle: "Students Needing Extra Attention",
-        attentionRows: [
-          {
-            student: "Kabir Mehta",
-            topic: "Missed 3 classes · Thermodynamics",
-            action: "Assign remedial sheet",
-          },
-          {
-            student: "Riya Deshmukh",
-            topic: "Low accuracy in Rotational Motion",
-            action: "Add remark for parent",
-          },
-        ],
-        homeworkTitle: "Homework Assigned Today",
-        homeworkText: "24 of 32 students submitted Electrostatics Sheet #8",
-        doubtTitle: "Student Doubt Queue",
-        doubtText: "3 academic doubts waiting for your reply",
+        noteTitle: "Protected Fair Exams",
+        noteText: "Answer keys stay hidden until submission; grading runs automatically.",
       },
     },
-    spotlights: {
-      eyebrow: "Inside Every Portal",
-      heading: "Built around real daily work in Indian coaching institutes",
-      director: {
-        badge: "A. Director Portal",
-        title: "Complete control over staff, operations, attendance, and finances",
-        subtitle:
-          "Know the exact condition of your entire institute without checking multiple registers or chasing different staff members for daily updates.",
-        groups: [
-          {
-            heading: "Employee & Staff Management",
-            points: [
-              { text: "Add teachers, counsellors, and office staff with specific roles" },
-              { text: "Assign attendance duty or fee verification to designated staff" },
-              { text: "Monitor assigned responsibilities across branches" },
-            ],
-          },
-          {
-            heading: "Daily Institute Operations",
-            points: [
-              { text: "Track student admissions, follow-ups, and batch enrollments" },
-              { text: "Manage batches, classes, and institute announcements" },
-              { text: "Send pending fee reminders directly to parents" },
-              { text: "Structured batch timetables and schedules", planned: true },
-            ],
-          },
-          {
-            heading: "Employee Location & Photo Attendance",
-            planned: true,
-            points: [
-              { text: "Location-based check-in when staff arrive at the institute", planned: true },
-              { text: "Time-stamped photo captured via employee's device camera", planned: true },
-              { text: "Daily staff attendance reports for the Director", planned: true },
-            ],
-          },
-          {
-            heading: "Visual Institute Analytics",
-            points: [
-              { text: "Total students, new admissions, and daily batch attendance" },
-              { text: "Fee collection vs pending dues and income summaries" },
-              { text: "Batch-wise and student-wise exam performance trends" },
-            ],
-          },
-        ],
-      },
-      parent: {
-        badge: "B. Parent Portal",
-        title: "Keep parents informed and confident every single day",
-        quote:
-          "\"Know how your child is doing — even when you are not at the institute.\"",
-        groups: [
-          {
-            heading: "Attendance & Discipline",
-            points: [
-              { text: "Daily present and absent updates with full history" },
-              { text: "Helps parents spot repeated absences immediately" },
-            ],
-          },
-          {
-            heading: "Academic Progress & Homework",
-            points: [
-              { text: "Test-by-test marks, previous history & subject progress" },
-              { text: "Teacher remarks plus completed and pending homework status" },
-            ],
-          },
-          {
-            heading: "Fees & Institute Communication",
-            points: [
-              { text: "Clear fee due reminders, UPI submission & payment receipts" },
-              { text: "Important announcements, exam dates, and teacher updates" },
-            ],
-          },
-        ],
-      },
-      student: {
-        badge: "C. Student Portal",
-        title: "Keep students active, tested, and steadily improving",
-        quote: "\"Study. Take Tests. Track Your Progress. Compete. Improve.\"",
-        groups: [
-          {
-            heading: "Results & Topic Improvement",
-            points: [
-              { text: "Compare current test marks against previous exams" },
-              { text: "Spot weak subjects and get targeted extra practice sheets" },
-            ],
-          },
-          {
-            heading: "Online & Monitored Examinations",
-            points: [
-              { text: "Clear exam instructions, countdown timers & instant results" },
-              { text: "Camera-monitored online tests when enabled by the institute" },
-            ],
-          },
-          {
-            heading: "Doubts & Competitive Exams",
-            planned: true,
-            points: [
-              { text: "Access homework & daily practice assignments anytime" },
-              { text: "Ask teachers academic doubts and read guidance", planned: true },
-              {
-                text: "Join institute competitions with rankings & prize recognition",
-                planned: true,
-              },
-            ],
-          },
-        ],
-      },
-      teacher: {
-        badge: "D. Teacher Portal",
-        title: "Make teaching organized and focused on student results",
-        quote:
-          "\"Spend less time managing registers and more time helping students learn.\"",
-        points: [
-          { text: "Mark student attendance and manage assigned batches in seconds" },
-          { text: "Assign homework and daily practice sheets" },
-          { text: "Create online tests and evaluate student performance" },
-          { text: "Identify weak students and add individual remarks" },
-          { text: "Share academic updates with parents cleanly" },
-          { text: "Respond to student doubts in one organized queue", planned: true },
-        ],
-      },
+    teacher: {
+      eyebrow: "Teachers Focus on Teaching",
+      heading: "Less register work. More time mentoring students.",
+      subheading:
+        "Teachers mark batch attendance, assign daily practice sheets, create topic-tagged tests, and spot students who need extra help from one clean workspace.",
+      photoAlt: "Indian coaching institute teacher explaining concepts on a board to students",
+      photoCaption: "Organized faculty workflows turn classroom time into measurable progress.",
+      bullets: [
+        "Record batch attendance in seconds with automatic parent visibility.",
+        "Author subject & topic-tagged question banks with protected answer keys.",
+        "Assign DPPs and generate targeted remedial plans for low-scoring topics.",
+      ],
+      windowTitle: "Teacher Portal · Faculty Workspace",
+      batches: ["JEE Morning A", "NEET Target B", "Foundation 10"],
+      attendanceTitle: "Batch Attendance · JEE Morning A",
+      attendanceList: [
+        { name: "Aarav Sharma", status: "Present" },
+        { name: "Ananya Patil", status: "Present" },
+        { name: "Kabir Joshi", status: "Absent" },
+      ],
+      dppTitle: "Daily Practice Sheets (DPPs)",
+      dppSummary: "24 / 30 students submitted Electrostatics Sheet #8",
+      remedialTitle: "Weak-Topic Remedial Focus",
+      remedialRows: [
+        { name: "Kabir Joshi", gap: "Low accuracy in Thermodynamics", plan: "Remedial Sheet Sent" },
+        { name: "Riya Deshmukh", gap: "Rotational Motion review", plan: "Level Band B" },
+      ],
     },
     workflow: {
-      eyebrow: "Real-Life Institute Story",
-      heading:
-        "Imagine Managing Your Entire Institute Without Chasing Registers, Messages and Reports.",
+      eyebrow: "From Admission to Results",
+      heading: "One connected workflow from the first enquiry to fee collection",
       subheading:
-        "Follow how one student journey flows automatically across your staff, teachers, parents, and Director dashboard.",
-      playLabel: "Auto-Play Steps",
-      pauseLabel: "Pause Steps",
+        "Click any stage below to see how every department stays automatically in sync.",
+      playLabel: "Auto-Play Flow",
+      pauseLabel: "Pause Flow",
       steps: [
         {
           stepNumber: "01",
-          actor: "Public Website",
-          title: "A new student enquiry arrives",
-          detail: "A parent submits an admission enquiry right from your institute website.",
+          actor: "Website",
+          title: "Enquiry",
+          detail: "A parent submits an enquiry on your institute website with a tracking code.",
         },
         {
           stepNumber: "02",
-          actor: "Admission Team",
-          title: "Counsellor follows up",
-          detail: "Your staff logs the call, schedules an admission test, and tracks the lead.",
+          actor: "Counsellor",
+          title: "Admission",
+          detail: "Staff log follow-ups, schedule a diagnostic test, and enroll the student.",
         },
         {
           stepNumber: "03",
-          actor: "Director / Admin",
-          title: "Student joins a batch",
-          detail: "After enrollment, the student is placed into the right batch and fee plan.",
+          actor: "Director",
+          title: "Batch Allocation",
+          detail: "The student is placed into the right batch, branch, and fee installment plan.",
         },
         {
           stepNumber: "04",
-          actor: "Teacher / Staff",
-          title: "Attendance is recorded",
-          detail: "Daily attendance is marked in seconds without passing around paper registers.",
+          actor: "Teacher",
+          title: "Attendance",
+          detail: "Daily batch attendance is recorded cleanly without paper registers.",
         },
         {
           stepNumber: "05",
           actor: "Teacher",
-          title: "Homework is assigned",
-          detail: "Teachers send daily practice sheets and track who has submitted.",
+          title: "Homework",
+          detail: "Daily practice sheets (DPPs) are shared and submissions tracked.",
         },
         {
           stepNumber: "06",
           actor: "Student",
-          title: "Student takes an online test",
-          detail: "Timed test runs smoothly with protected answers and camera checks if enabled.",
+          title: "Online Test",
+          detail: "Students take timed tests with isolated answer keys and optional proctoring.",
         },
         {
           stepNumber: "07",
-          actor: "System + Teacher",
-          title: "Result & weak topics appear",
-          detail: "Scores are calculated automatically and weak topics are highlighted.",
+          actor: "Academics",
+          title: "Result & Leveling",
+          detail: "Scores, level placement, scholarship slabs, and weak topics update automatically.",
         },
         {
           stepNumber: "08",
           actor: "Parent Portal",
-          title: "Parents get progress updates",
-          detail: "Parents see attendance, test marks, and teacher remarks on their phone.",
+          title: "Parent Update",
+          detail: "Parents view attendance, test marks, and academic updates from home.",
         },
         {
           stepNumber: "09",
-          actor: "Fees & Accounts",
-          title: "Fee reminder reaches parent",
-          detail: "Parents pay directly to your institute UPI/bank and receive an approved receipt.",
-        },
-        {
-          stepNumber: "10",
-          actor: "Director Dashboard",
-          title: "Director sees everything in one place",
-          detail: "Admissions, attendance, results, and fee totals update live without asking anyone.",
+          actor: "Fee Desk",
+          title: "Fee Collection",
+          detail: "Parents submit UPI/bank references and receive verified receipts.",
         },
       ],
     },
     websiteAndMobile: {
-      websiteBadge: "Institute Website & Branding",
+      websiteBadge: "Professional Institute Identity",
       websiteHeading:
-        "Your own branded institute website connected straight to your admissions list",
+        "Give your institute its own branded website on desktop and mobile",
       websiteDescription:
-        "Showcase your courses, teachers, announcements, and parent-approved student results under your institute's own name and colors. Every enquiry goes straight into your admission pipeline.",
-      previewThemeLabel: "Try Colors:",
-      liveTag: "Connected Website",
+        "Present your courses, faculty profiles, notices, and parent-approved student achievements professionally—connected directly to your admissions pipeline.",
+      previewThemeLabel: "Preview Color:",
+      liveTag: "Branded Microsite",
       themes: [
         {
           id: "indigo",
@@ -783,9 +751,9 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           hex: "#4338ca",
           bgClass: "bg-indigo-600",
           admissionsTag: "Admissions Open · 2026–27",
-          heroTitle: "Classroom & Online Coaching With Personal Attention",
+          heroTitle: "Structured Coaching for JEE, NEET & Foundation",
           heroSubtitle:
-            "View batch timings, meet our faculty, check parent-approved results, and send an admission enquiry online.",
+            "Explore batches, meet senior faculty, check verified results, and submit your admission enquiry online.",
         },
         {
           id: "emerald",
@@ -795,227 +763,127 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           hex: "#047857",
           bgClass: "bg-emerald-700",
           admissionsTag: "Admissions Open · 2026–27",
-          heroTitle: "Structured Medical Coaching With Weekly Mock Tests",
+          heroTitle: "Dedicated Medical Entrance Coaching & Test Series",
           heroSubtitle:
-            "View batch timings, meet our faculty, check parent-approved results, and send an admission enquiry online.",
+            "Explore batches, meet senior faculty, check verified results, and submit your admission enquiry online.",
         },
         {
           id: "slate",
-          name: "Classic Dark",
+          name: "Executive Slate",
           institute: "Vanguard Career Academy",
           slug: "vanguard-academy",
           hex: "#0f172a",
           bgClass: "bg-slate-900",
           admissionsTag: "Admissions Open · 2026–27",
-          heroTitle: "Focused Exam Preparation With Regular Parent Updates",
+          heroTitle: "Focused Academic Mentoring With Parent Clarity",
           heroSubtitle:
-            "View batch timings, meet our faculty, check parent-approved results, and send an admission enquiry online.",
+            "Explore batches, meet senior faculty, check verified results, and submit your admission enquiry online.",
         },
       ],
       websiteBlocks: [
-        {
-          title: "Course & Batch Details",
-          desc: "Show exam tracks, eligibility, and timings clearly",
-        },
-        {
-          title: "Teacher Profiles",
-          desc: "Highlight your faculty's subjects and experience",
-        },
-        {
-          title: "Approved Toppers",
-          desc: "Display student results after parent permission",
-        },
+        { title: "Courses & Batches", desc: "Target exams, eligibility & batch timings" },
+        { title: "Faculty Directory", desc: "Qualifications, subjects & experience" },
+        { title: "Approved Results", desc: "Topper highlights gated by parent consent" },
       ],
-      mobileBadge: "Works On Any Mobile Phone",
-      mobileHeading: "Easy for parents, students, teachers, and staff on their phones",
-      mobileDescription:
-        "No heavy downloads needed. Everyone opens your institute portal straight on their smartphone browser with clear screens and simple buttons.",
-      phoneHeaderSub: "Parent & Student Mobile View",
-      phoneHeaderTitle: "Today's Summary",
-      phoneCards: [
-        {
-          label: "Morning Attendance",
-          title: "Marked Present · Physics Class",
-        },
-        {
-          label: "Homework & Practice",
-          title: "Kinematics Practice Sheet Due Tonight",
-        },
-        {
-          label: "Fee Installment",
-          title: "Submit UPI Reference or View Receipt",
-        },
-      ],
-    },
-    capabilities: {
-      eyebrow: "More Institute Capabilities",
-      heading: "Everything needed to run single-branch or multi-branch academies",
-      subheading:
-        "Current operational modules alongside clearly marked upcoming roadmap capabilities.",
-      items: [
-        {
-          title: "Multiple Branches & Campuses",
-          tag: "Available",
-          description:
-            "Manage separate campuses under one institute account with combined Director visibility.",
-        },
-        {
-          title: "Admissions & Enquiry Tracking",
-          tag: "Available",
-          description:
-            "Capture enquiries, assign counsellor follow-ups, schedule admission tests, and convert to students.",
-        },
-        {
-          title: "Scholarships & Remedial Support",
-          tag: "Available",
-          description:
-            "Offer merit scholarship slabs with Director approval and assign extra practice for weak topics.",
-        },
-        {
-          title: "Online Tests & Question Bank",
-          tag: "Available",
-          description:
-            "Organize questions by subject and topic, run timed tests, and check answers automatically.",
-        },
-        {
-          title: "Fee Records & UPI Verification",
-          tag: "Available",
-          description:
-            "Set installment plans, verify direct UPI or bank references, and keep clean payment histories.",
-        },
-        {
-          title: "Announcements & Parent Alerts",
-          tag: "Available",
-          description:
-            "Publish holiday notices, scholarship test dates, and batch updates directly to parents and students.",
-        },
-        {
-          title: "Staff Responsibilities & Access",
-          tag: "Available",
-          description:
-            "Assign clear duties to teachers, counsellors, and office administrators without sharing everything.",
-        },
-        {
-          title: "Employee Geo + Photo Attendance",
-          tag: "Planned Feature",
-          planned: true,
-          description:
-            "Upcoming location and camera-verified staff check-in to help Directors verify campus presence.",
-        },
-      ],
+      mobileLabel: "Mobile Browser Experience",
     },
     security: {
-      eyebrow: "Privacy & Trust",
-      heading: "Your institute's records stay private, separate, and protected",
+      eyebrow: "Trust, Privacy & Security",
+      heading: "Every institute's data stays strictly separate and protected",
       subheading:
-        "You trust us with student details, exam papers, and fee records. Every institute's workspace is kept strictly private from everyone else.",
+        "Role-based access ensures each person sees only what belongs to their institute and their role.",
       items: [
         {
-          title: "Separate Workspace For Every Institute",
-          detail:
-            "Other institutes cannot view or access your students' records, enquiries, or fee details.",
+          title: "Strict Institute Isolation",
+          detail: "Other institutes cannot view or access your student profiles, enquiries, or fee records.",
         },
         {
-          title: "Fair & Protected Online Exams",
-          detail:
-            "Correct answers remain hidden from students during exams while results are checked automatically.",
+          title: "Role-Based Staff Permissions",
+          detail: "Directors, management, counsellors, teachers, students, and parents have clear boundaries.",
+        },
+        {
+          title: "Protected Exam Answer Keys",
+          detail: "Correct answers remain hidden during tests while results are calculated automatically.",
         },
         {
           title: "Private Documents & Exam Photos",
-          detail:
-            "Admission documents, payment proofs, and exam snapshots are visible only to authorized institute staff.",
+          detail: "Payment proofs, student documents, and proctoring snapshots are restricted to authorized staff.",
         },
         {
-          title: "Parent Permission For Results",
-          detail:
-            "Student topper names and photos appear on your public website only after parent approval.",
+          title: "Explicit Parent Consent",
+          detail: "Proctoring and topper result publication on public pages require recorded guardian permission.",
         },
         {
-          title: "Clear Role Limits",
-          detail:
-            "Directors, staff, teachers, students, and parents only see the information meant for their role.",
-        },
-        {
-          title: "Saved Record Of Approvals",
-          detail:
-            "Fee approvals, scholarship decisions, and account updates are recorded cleanly with timestamps.",
+          title: "Saved Approval Records",
+          detail: "Fee verifications, scholarship approvals, and status updates are logged with timestamps.",
         },
       ],
     },
     pricing: {
-      eyebrow: "Simple Pricing",
-      heading: "Clear plans with zero commission on student fees",
+      eyebrow: "Simple Plans",
+      heading: "Transparent institute pricing with zero commission on fees",
       subheading:
-        "Every plan includes your institute portals, fee tracking, and your own institute website. Collect student fees directly into your institute account.",
+        "Every plan includes your role portals, fee verification ledger, and branded institute website.",
       monthlyLabel: "Monthly",
-      yearlyLabel: "Yearly (Save 2 Months)",
+      yearlyLabel: "Yearly (2 Months Included)",
       perMonth: "/ month",
       perYear: "/ year",
       recommended: "Most Popular",
       cta: "Schedule a Free Demo",
       upToStudents: "students included",
       storageLabel: "GB document & photo storage",
-      coreFeatures: "Admissions, attendance, practice sheets & UPI fee tracking",
+      coreFeatures: "Admissions CRM, attendance, DPPs & UPI fee ledger",
       proctoringFeature: "Online exam camera & focus monitoring",
-      customDomainFeature: "Use your own website domain (e.g. youracademy.com)",
-      multiBranchFeature: "Multi-branch management & combined reports",
+      customDomainFeature: "Custom website domain mapping",
+      multiBranchFeature: "Multi-branch network management",
       planNames: {
         starter: "Starter Academy",
         growth: "Growth Institute",
-        pro: "Multi-Branch Network",
+        pro: "Enterprise Network",
       },
     },
     faq: {
       eyebrow: "Common Questions",
-      heading: "Questions coaching institute Directors ask us",
-      subheading:
-        "Everything you need to know before booking a walkthrough with our team.",
+      heading: "Answers for coaching institute owners and Directors",
+      subheading: "Everything you should know before scheduling your live walkthrough.",
       items: [
         {
-          q: "How quickly can our coaching institute start using InstituteOS?",
-          a: "Once we set up your institute workspace during onboarding, your Director account is invited immediately. You can add batches, invite teachers, and publish your website right away.",
+          q: "How quickly can our institute go live on InstituteOS?",
+          a: "Once we provision your institute workspace, your Director receives a secure account setup invitation immediately. You can configure batches, invite teachers, and publish your website right away.",
         },
         {
-          q: "Do parents and students need to download a heavy mobile app?",
-          a: "No. InstituteOS works smoothly in any mobile browser on Android and iPhone, so parents and students can open it in seconds without storage issues.",
+          q: "Do students or parents have to install a separate mobile app?",
+          a: "No. Every portal works smoothly in mobile browsers on Android and iPhone with responsive layouts.",
         },
         {
-          q: "Does InstituteOS charge any commission on student fee payments?",
-          a: "No. Students and parents pay directly to your institute's UPI ID or bank account and enter the reference number. You verify and approve the receipt with zero commission.",
+          q: "Is there any extra fee or commission on student fee collections?",
+          a: "No. Parents and students pay directly to your institute UPI ID or bank account and submit the reference number for your staff to verify and issue a receipt.",
         },
         {
-          q: "Are employee location attendance, doubt desk, and prize competitions live now?",
-          a: "These capabilities are part of our active product roadmap and are clearly marked as Planned Features on this page. All core portals—admissions, batches, student attendance, online tests, scholarships, fees, parent tracking, and institute websites—are ready today.",
-        },
-        {
-          q: "How does InstituteOS keep online tests fair?",
-          a: "Correct answers are never shared with student screens during the exam, timers are controlled automatically, and tab switches or camera checks are recorded for staff review.",
-        },
-        {
-          q: "Can another institute see our students or fee data?",
-          a: "Never. Every institute has its own isolated workspace, so your students, enquiries, question papers, and fee records stay completely private.",
+          q: "How is student and fee data protected from other institutes?",
+          a: "Every institute operates inside an isolated workspace with strict role checks and database-level tenant separation.",
         },
       ],
     },
     demo: {
-      eyebrow: "Start With A Walkthrough",
-      heading: "See how InstituteOS connects your entire institute",
+      eyebrow: "Book a Walkthrough",
+      heading: "See how InstituteOS puts your entire institute under one control",
       subheading:
-        "Tell us a little about your institute. Our team will show you all four portals live and help set up your institute workspace and Director account.",
+        "Share your institute details below. Our team will walk you through the Director, Management, Teacher, Student, and Parent experience live.",
       bullets: [
-        "Live walkthrough of Director, Parent, Student & Teacher portals",
-        "Your own institute website and Director login setup",
-        "Fee installments, scholarships, and parent tracking ready to go",
+        "Live Director Command Center & Financial Ledger walkthrough",
+        "Your branded institute website & Director invitation setup",
+        "Admissions, attendance, online tests & parent portal ready",
       ],
       formTitle: "Schedule a Free Demo",
       labels: {
         fullName: "Your Full Name",
-        instituteName: "Coaching Institute Name",
-        email: "Email Address",
+        instituteName: "Institute / School Name",
+        email: "Work Email",
         phone: "Mobile / WhatsApp Number",
         city: "City",
-        studentBand: "Number of Students",
-        notes: "What would you like to improve first?",
+        studentBand: "Total Student Strength",
+        notes: "What do you want to improve first?",
       },
       placeholders: {
         fullName: "e.g., Rajesh Kulkarni",
@@ -1023,20 +891,20 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
         email: "director@youracademy.in",
         phone: "+91 98XXXXXXXX",
         city: "e.g., Pune, Kota, Delhi",
-        notes: "e.g., Parent updates, fee tracking, online tests, staff management...",
+        notes: "e.g., Fee tracking, parent updates, admissions, online tests...",
       },
       studentBands: {
         under_200: "Up to 200 students",
         "200_1000": "200 – 1,000 students",
         "1000_5000": "1,000 – 5,000 students",
-        "5000_plus": "5,000+ students (Multiple branches)",
+        "5000_plus": "5,000+ students (Multi-branch)",
       },
       errors: {
         fullName: "Please enter your full name.",
         instituteName: "Please enter your institute name.",
         email: "Please enter a valid email address.",
-        phone: "Please enter a valid 10-digit or +91 phone number.",
-        genericSubmit: "Could not send your request. Please check your details and try again.",
+        phone: "Please enter a valid phone number.",
+        genericSubmit: "Could not send your request. Please check your details.",
       },
       submitIdle: "Schedule a Free Demo",
       submitBusy: "Sending Request...",
@@ -1045,8 +913,8 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
     },
     footer: {
       description:
-        "One connected platform uniting coaching institute Directors, staff, teachers, students, and parents.",
-      badge: "Private & Separate Workspace For Every Institute",
+        "Complete coaching and school institute management platform connecting Directors, management staff, teachers, students, and parents.",
+      badge: "Strict Institute Isolation & Role-Based Access",
       colPlatform: "Platform",
       colAccess: "Get Started",
       copyright: "InstituteOS. All rights reserved.",
@@ -1056,209 +924,329 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
   },
   hi: {
     common: {
-      brandSubtitle: "कोचिंग इंस्टीट्यूट प्लेटफॉर्म",
+      brandSubtitle: "इंस्टीट्यूट कंट्रोल प्लेटफॉर्म",
       scheduleDemo: "फ्री डेमो बुक करें",
       instituteLogin: "इंस्टीट्यूट लॉगिन",
       languageLabel: "भाषा चुनें",
       sampleDataBadge: "डेमो प्रीव्यू डेटा",
-      plannedBadge: "जल्द आ रहा है",
-      liveBadge: "उपलब्ध",
+      plannedBadge: "योजनाबद्ध",
+      availableBadge: "उपलब्ध",
     },
     nav: {
-      portals: "4 पोर्टल",
-      workflow: "रोज़ का काम",
-      features: "फीचर्स",
+      command: "डायरेक्टर कंट्रोल",
+      connected: "5 पोर्टल",
+      finance: "फीस हिसाब",
       pricing: "प्लान और कीमत",
       faqs: "सवाल-जवाब",
       openMenu: "मेनू खोलें",
       closeMenu: "मेनू बंद करें",
     },
     hero: {
-      badge: "भारतीय कोचिंग इंस्टीट्यूट्स के लिए बनाया गया",
-      headline: "आपका पूरा इंस्टीट्यूट। हर व्यक्ति। एक ही प्लेटफॉर्म।",
+      badge: "कोचिंग इंस्टीट्यूट्स और स्कूलों के लिए",
+      headline: "आपका पूरा इंस्टीट्यूट। पूरी तरह आपके कंट्रोल में।",
       subheadline:
-        "एडमिशन, स्टाफ मैनेजमेंट, स्टूडेंट्स की अटेंडेंस, फीस, ऑनलाइन टेस्ट, पैरेंट्स अपडेट्स और स्टूडेंट परफॉर्मेंस — सब कुछ एक ही आसान प्लेटफॉर्म पर।",
+        "स्टूडेंट्स, स्टाफ, अटेंडेंस, फीस और पढ़ाई से जुड़े सभी काम एक ही जुड़े हुए प्लेटफॉर्म से संभालें। तालमेल में कम समय और इंस्टीट्यूट को आगे बढ़ाने में ज़्यादा समय लगाएं।",
       primaryCta: "फ्री डेमो बुक करें",
-      secondaryCta: "चारों पोर्टल देखें",
-      roleChips: [
-        {
-          id: "director",
-          label: "डायरेक्टर",
-          summary: "स्टाफ, एडमिशन, फीस और ब्रांच रिपोर्ट संभालें",
-        },
-        {
-          id: "parent",
-          label: "पैरेंट्स",
-          summary: "अटेंडेंस, टेस्ट के नंबर, होमवर्क और फीस देखें",
-        },
-        {
-          id: "student",
-          label: "स्टूडेंट",
-          summary: "टेस्ट दें, कमज़ोर टॉपिक सुधारें और आगे बढ़ें",
-        },
-        {
-          id: "teacher",
-          label: "टीचर",
-          summary: "अटेंडेंस लगाएं, होमवर्क दें और बैच संभालें",
-        },
+      secondaryCta: "डायरेक्टर डैशबोर्ड देखें",
+      photoAlt: "कोचिंग इंस्टीट्यूट के डायरेक्टर अपने ऑफिस डेस्क पर काम देखते हुए",
+      photoCaptionTitle: "इंस्टीट्यूट डायरेक्टर्स के लिए बना",
+      photoCaptionSub: "बिना रजिस्टर या स्टाफ से पूछे पूरी स्पष्टता",
+      browserTitle: "apex-academy.instituteos.app — डायरेक्टर ओवरव्यू",
+      sidebarItems: [
+        "ओवरव्यू",
+        "एडमिशन",
+        "बैच व अटेंडेंस",
+        "फीस व UPI",
+        "ऑनलाइन टेस्ट",
+        "स्टाफ व रोल",
+        "वेबसाइट",
       ],
-      previewWindowTitle: "apex-academy.instituteos.app — जुड़ा हुआ इंस्टीट्यूट डैशबोर्ड",
-      previewSummaryMetrics: [
-        { label: "कुल स्टूडेंट्स", value: "486", note: "8 सक्रिय बैच में" },
-        { label: "आज की अटेंडेंस", value: "93%", note: "बैच टीचर्स द्वारा दर्ज" },
-        { label: "फीस कलेक्शन", value: "₹6.4L", note: "₹1.1L रिमाइंडर बाकी" },
-        { label: "आज का स्टाफ", value: "14 / 15", note: "12 टीचर · 3 ऑफिस स्टाफ" },
+      kpis: [
+        { label: "कुल स्टूडेंट्स", value: "486", note: "8 सक्रिय बैच" },
+        { label: "आज की अटेंडेंस", value: "93.2%", note: "टीचर्स द्वारा दर्ज" },
+        { label: "फीस जमा हुई", value: "₹6,42,000", note: "कुल बिल का 84.9%" },
+        { label: "बाकी फीस", value: "₹1,14,000", note: "42 रिमाइंडर बाकी" },
       ],
-      previewFeedTitle: "हर रोल में चल रहा लाइव काम",
-      previewFeedRows: [
+      chartTitle: "महीने के हिसाब से फीस कलेक्शन (सैंपल डैशबोर्ड)",
+      chartMonths: [
+        { label: "जुलाई", value: 52 },
+        { label: "अगस्त", value: 64 },
+        { label: "सितं", value: 73 },
+        { label: "अक्टू", value: 84 },
+        { label: "नवं", value: 92 },
+      ],
+      feedTitle: "ताज़ा इंस्टीट्यूट अपडेट्स",
+      feedRows: [
+        { actor: "एडमिशन", detail: "5 नई इन्क्वायरी काउंसलर्स को सौंपी गईं", time: "10 मिनट पहले" },
+        { actor: "फीस डेस्क", detail: "टर्म 2 UPI पेमेंट वेरिफाई होकर रसीद बनी", time: "24 मिनट पहले" },
+        { actor: "फिजिक्स बैच A", detail: "सुबह की अटेंडेंस दर्ज (41 / 43 उपस्थित)", time: "1 घंटा पहले" },
+      ],
+    },
+    directorCommand: {
+      eyebrow: "डायरेक्टर का कमांड सेंटर",
+      heading: "इंस्टीट्यूट में क्या चल रहा है, सब जानें — बिना किसी के पीछे भागे।",
+      subheading:
+        "आज की अटेंडेंस, नए एडमिशन और बाकी फीस जानने के लिए अलग-अलग कर्मचारियों से पूछना बंद करें। हर जरूरी जानकारी एक ही स्क्रीन पर देखें।",
+      photoCaption: "एडमिशन, अटेंडेंस, स्टाफ ज़िम्मेदारी और फीस आमदनी की साफ झलक।",
+      bullets: [
+        "कुल स्टूडेंट्स, चलते बैच और नए एडमिशन की स्थिति तुरंत देखें।",
+        "बिना कागज़ी रजिस्टर के रोज़ की अटेंडेंस, जमा फीस और बाकी भुगतान ट्रैक करें।",
+        "मेरिट स्कॉलरशिप अप्रूव करें और इंस्टीट्यूट वेबसाइट अपडेट्स संभालें।",
+      ],
+      tabs: [
         {
-          role: "एडमिशन स्टाफ",
-          text: "JEE 2-ईयर बैच के लिए नई इन्क्वायरी का फॉलो-अप तय हुआ",
-          badge: "एडमिशन",
+          id: "admissions",
+          label: "स्टूडेंट्स व एडमिशन",
+          calloutTitle: "वेबसाइट इन्क्वायरी से एडमिशन तक हर चरण पर नज़र",
+          calloutDetail:
+            "काउंसलर फॉलो-अप लिखते हैं, एडमिशन टेस्ट तय करते हैं और स्टूडेंट को बैच में जोड़ते हैं।",
+          rows: [
+            { col1: "आरव वर्मा", col2: "JEE 2-ईयर", col3: "टेस्ट तय", badge: "ENQ-2026-041" },
+            { col1: "अनन्या पाटिल", col2: "NEET टारगेट", col3: "स्कॉलरशिप ऑफर", badge: "ENQ-2026-042" },
+            { col1: "कबीर जोशी", col2: "क्लास 10 फाउंडेशन", col3: "एडमिशन पक्का", badge: "ADM-1084" },
+          ],
         },
         {
-          role: "टीचर",
-          text: "सुबह की फिजिक्स अटेंडेंस सेव हुई और प्रैक्टिस शीट भेजी गई",
-          badge: "क्लासरूम",
+          id: "attendance",
+          label: "बैच अटेंडेंस",
+          calloutTitle: "सभी ब्रांच में रोज़ की बैच अटेंडेंस देखें",
+          calloutDetail:
+            "टीचर कुछ सेकंड में अटेंडेंस दर्ज करते हैं और डायरेक्टर व पैरेंट्स को तुरंत दिखती है।",
+          rows: [
+            { col1: "JEE सुबह A", col2: "मेन कैंपस", col3: "41 / 43 उपस्थित", badge: "95.3%" },
+            { col1: "NEET टारगेट B", col2: "मेन कैंपस", col3: "36 / 39 उपस्थित", badge: "92.3%" },
+            { col1: "क्लास 9 फाउंडेशन", col2: "वेस्ट ब्रांच", col3: "28 / 31 उपस्थित", badge: "90.3%" },
+          ],
         },
         {
-          role: "स्टूडेंट",
-          text: "संडे मॉक टेस्ट पूरा · स्कोर और कमज़ोर टॉपिक तैयार",
-          badge: "एग्जाम",
+          id: "scholarships",
+          label: "स्कॉलरशिप व लेवल",
+          calloutTitle: "फीस बिल बदलने से पहले मेरिट छूट को मंज़ूरी दें",
+          calloutDetail:
+            "टेस्ट नंबरों के हिसाब से बैच लेवल (A+ से D) और स्कॉलरशिप स्लैब पर डायरेक्टर का कंट्रोल।",
+          rows: [
+            { col1: "मीरा कुलकर्णी", col2: "96% एंट्रेंस स्कोर", col3: "प्लैटिनम (75%)", badge: "अप्रूव्ड" },
+            { col1: "रोहन नायर", col2: "88% एंट्रेंस स्कोर", col3: "गोल्ड (50%)", badge: "रिव्यू बाकी" },
+            { col1: "दिया शाह", col2: "79% एंट्रेंस स्कोर", col3: "सिल्वर (25%)", badge: "अप्रूव्ड" },
+          ],
         },
         {
-          role: "पैरेंट्स",
-          text: "अटेंडेंस अलर्ट मिला और टर्म 2 की UPI पेमेंट जानकारी भेजी",
-          badge: "पैरेंट अपडेट",
+          id: "branches",
+          label: "ब्रांच व सूचनाएं",
+          calloutTitle: "अपनी सभी ब्रांच और वेबसाइट को एक साथ अपडेट रखें",
+          calloutDetail:
+            "एडमिशन सूचनाएं, छुट्टियां और स्कॉलरशिप टेस्ट की तारीखें एक साथ पब्लिश करें।",
+          rows: [
+            { col1: "मेन कैंपस", col2: "12 बैच", col3: "340 स्टूडेंट्स", badge: "सक्रिय" },
+            { col1: "वेस्ट ब्रांच", col2: "5 बैच", col3: "146 स्टूडेंट्स", badge: "सक्रिय" },
+            { col1: "संडे स्कॉलरशिप टेस्ट", col2: "सभी ब्रांच", col3: "वेबसाइट पर लाइव", badge: "लाइव" },
+          ],
         },
       ],
     },
-    portals: {
-      eyebrow: "4 अलग-अलग अनुभव",
-      heading: "देखें कि आपके इंस्टीट्यूट में हर कोई InstituteOS से क्या कर सकता है",
+    connectedRoles: {
+      eyebrow: "आपका पूरा इंस्टीट्यूट, आपस में जुड़ा हुआ",
+      heading: "पांच अलग-अलग पोर्टल जो अपने आप साथ काम करते हैं",
       subheading:
-        "नीचे चारों पोर्टल बदलकर देखें कि डायरेक्टर, पैरेंट्स, स्टूडेंट और टीचर को रोज़ के काम में कैसी स्क्रीन मिलती है।",
-      items: [
+        "जब ऑफिस स्टाफ एडमिशन जोड़ता है या टीचर अटेंडेंस व नंबर सेव करते हैं, तो संबंधित हर व्यक्ति को सही अपडेट तुरंत मिलता है।",
+      roles: [
         {
           id: "director",
-          tabLabel: "डायरेक्टर पोर्टल",
-          screenTitle: "डायरेक्टर कंट्रोल स्क्रीन",
-          screenSubtitle: "बिना रजिस्टर मांगे पूरे इंस्टीट्यूट की साफ तस्वीर",
-          coreMessage:
-            "एडमिशन, स्टाफ की ज़िम्मेदारी, अटेंडेंस और फीस की पूरी स्थिति एक नज़र में जानें।",
-          supportingText:
-            "अलग-अलग स्टाफ को अटेंडेंस या एडमिशन का काम सौंपें, आई हुई और बाकी फीस देखें, पैरेंट्स को रिमाइंडर भेजें और हर बैच की प्रगति देखें।",
-          highlights: [
-            { text: "टीचर्स, काउंसलर और ऑफिस स्टाफ जोड़ें व अलग काम सौंपें" },
-            { text: "कुल स्टूडेंट्स, नए एडमिशन, आई फीस और बकाया एक साथ देखें" },
-            { text: "बैच, क्लास, सूचनाएं और स्कॉलरशिप अप्रूवल संभालें" },
-            {
-              text: "लोकेशन और डिवाइस कैमरे की फोटो से स्टाफ अटेंडेंस चेक",
-              planned: true,
-            },
+          title: "डायरेक्टर",
+          roleTag: "पूरा नियंत्रण",
+          summary: "ब्रांच, फीस अप्रूवल, स्कॉलरशिप व स्टाफ संभालें",
+          screenTitle: "डायरेक्टर कंट्रोल पोर्टल",
+          actions: [
+            "स्टूडेंट संख्या, फीस कलेक्शन और ब्रांच रिपोर्ट देखें",
+            "मेरिट स्कॉलरशिप व वेबसाइट अपडेट को मंज़ूरी दें",
+            "स्टाफ और टीचर्स को साफ ज़िम्मेदारियां दें",
+          ],
+          previewRows: [
+            { title: "इंस्टीट्यूट ओवरव्यू", detail: "486 स्टूडेंट्स · ₹6.42L जमा", status: "लाइव" },
+            { title: "स्कॉलरशिप कतार", detail: "2 मेरिट छूट डायरेक्टर मंज़ूरी के लिए बाकी", status: "रिव्यू" },
+            { title: "वेबसाइट वर्जन", detail: "कोर्स, टीचर्स व टॉपर लिस्ट लाइव", status: "पब्लिश्ड" },
           ],
         },
         {
-          id: "parent",
-          tabLabel: "पैरेंट पोर्टल",
-          screenTitle: "पैरेंट प्रोग्रेस स्क्रीन",
-          screenSubtitle: "बच्चे की पूरी पढ़ाई और उपस्थिति आपके फोन पर",
-          coreMessage:
-            "बच्चा इंस्टीट्यूट में क्या कर रहा है, उसकी पढ़ाई कैसी चल रही है — सब जानिए अपने फोन से।",
-          supportingText:
-            "पैरेंट्स रोज़ की अटेंडेंस, लगातार छुट्टियां, हर टेस्ट का स्कोर, होमवर्क की स्थिति, टीचर की टिप्पणी और फीस की तारीख घर बैठे देख सकते हैं।",
-          highlights: [
-            { text: "रोज़ का उपस्थित/अनुपस्थित रिकॉर्ड और लगातार छुट्टी पर ध्यान" },
-            { text: "पिछले और नए टेस्ट के नंबर, सुधार और टीचर के रिमार्क देखें" },
-            { text: "दिया गया, जमा हुआ और बाकी होमवर्क आसानी से देखें" },
-            { text: "फीस रिमाइंडर पाएं, UPI डिटेल भेजें और रसीद डाउनलोड करें" },
+          id: "management",
+          title: "मैनेजमेंट टीम",
+          roleTag: "एडमिशन व फीस डेस्क",
+          summary: "इन्क्वायरी फॉलो-अप, एडमिशन और UPI वेरिफिकेशन",
+          screenTitle: "मैनेजमेंट व काउंसलर डेस्क",
+          actions: [
+            "वेबसाइट इन्क्वायरी का ट्रैकिंग कोड के साथ फॉलो-अप करें",
+            "एडमिशन के बाद स्टूडेंट को बैच और फीस प्लान में जोड़ें",
+            "UPI / बैंक रेफरेंस नंबर जांच कर पक्की रसीद बनाएं",
           ],
-        },
-        {
-          id: "student",
-          tabLabel: "स्टूडेंट पोर्टल",
-          screenTitle: "स्टूडेंट लर्निंग और टेस्ट स्क्रीन",
-          screenSubtitle: "सिर्फ रिजल्ट देखने के लिए नहीं — सीखने और आगे बढ़ने के लिए",
-          coreMessage:
-            "पढ़ो, टेस्ट दो, अपनी प्रोग्रेस देखो और कॉम्पिटिशन में आगे बढ़ो।",
-          supportingText:
-            "स्टूडेंट्स ऑनलाइन टेस्ट देते हैं (कैमरा निगरानी के साथ जब चालू हो), अपने पिछले नंबरों से तुलना करते हैं, कमज़ोर टॉपिक सुधारते हैं और कॉम्पिटिशन में हिस्सा लेते हैं।",
-          highlights: [
-            { text: "समयबद्ध ऑनलाइन टेस्ट दें (ज़रूरत होने पर कैमरा निगरानी के साथ)" },
-            { text: "पुराने और नए रिजल्ट की तुलना करें व कमज़ोर विषय पहचानें" },
-            { text: "होमवर्क और रोज़ की प्रैक्टिस शीट एक ही जगह पाएं" },
-            {
-              text: "टीचर्स से डाउट पूछें और इनाम वाले कॉम्पिटिशन में रैंक देखें",
-              planned: true,
-            },
+          previewRows: [
+            { title: "इन्क्वायरी पाइपलाइन", detail: "18 सक्रिय लीड्स · 5 टेस्ट तय", status: "सक्रिय" },
+            { title: "UPI वेरिफिकेशन", detail: "UTR 432910884122 इनवॉइस से मिलाया गया", status: "वेरिफाइड" },
+            { title: "पैरेंट अनुमति", detail: "टेस्ट व रिजल्ट पब्लिकेशन अनुमति सेव", status: "सेव है" },
           ],
         },
         {
           id: "teacher",
-          tabLabel: "टीचर पोर्टल",
-          screenTitle: "टीचर क्लासरूम स्क्रीन",
-          screenSubtitle: "रजिस्टर की झंझट के बिना व्यवस्थित पढ़ाई",
-          coreMessage:
-            "रजिस्टर संभालने में कम समय लगाएं और स्टूडेंट्स को सिखाने पर ज़्यादा ध्यान दें।",
-          supportingText:
-            "कुछ सेकंड में क्लास अटेंडेंस लगाएं, होमवर्क और टेस्ट दें, कमज़ोर स्टूडेंट्स को पहचानें, हर बच्चे के लिए रिमार्क लिखें और पैरेंट्स को अपडेट भेजें।",
-          highlights: [
-            { text: "तुरंत क्लास अटेंडेंस लगाएं और अपने बैच संभालें" },
-            { text: "होमवर्क दें, टेस्ट बनाएं और स्टूडेंट परफॉर्मेंस चेक करें" },
-            { text: "कमज़ोर बच्चों को पहचानें, रिमार्क लिखें और पैरेंट्स को बताएं" },
-            { text: "स्टूडेंट्स के पढ़ाई के डाउट सीधे पोर्टल पर हल करें", planned: true },
+          title: "टीचर्स",
+          roleTag: "क्लास व परीक्षा",
+          summary: "अटेंडेंस, प्रैक्टिस शीट और ऑनलाइन टेस्ट",
+          screenTitle: "टीचर पोर्टल",
+          actions: [
+            "एक क्लिक में रोज़ की बैच अटेंडेंस दर्ज करें",
+            "विषय व टॉपिक के हिसाब से सवाल और ऑनलाइन टेस्ट बनाएं",
+            "कमज़ोर स्टूडेंट्स को अलग प्रैक्टिस शीट भेजें",
+          ],
+          previewRows: [
+            { title: "बैच अटेंडेंस", detail: "JEE सुबह A 20 सेकंड में दर्ज", status: "पूरा" },
+            { title: "क्वेश्चन बैंक", detail: "फिजिक्स व केमिस्ट्री सवाल टॉपिक-टैग्ड", status: "तैयार" },
+            { title: "कमज़ोर टॉपिक प्लान", detail: "Kinematics एक्स्ट्रा प्रैक्टिस भेजी गई", status: "जारी" },
+          ],
+        },
+        {
+          id: "student",
+          title: "स्टूडेंट्स",
+          roleTag: "टेस्ट व सुधार",
+          summary: "ऑनलाइन टेस्ट दें, स्कोर देखें और अभ्यास करें",
+          screenTitle: "स्टूडेंट पोर्टल",
+          actions: [
+            "सही जवाब सुरक्षित रहते हुए समयबद्ध ऑनलाइन टेस्ट दें",
+            "विषय-वार नंबर और अपना बैच लेवल देखें",
+            "रोज़ की प्रैक्टिस शीट व फीस रसीद पाएं",
+          ],
+          previewRows: [
+            { title: "संडे मॉक टेस्ट", detail: "90 मिनट · कैमरा निगरानी चालू", status: "खुला है" },
+            { title: "स्कोर व लेवल", detail: "लेवल A · कमज़ोर टॉपिक दिखे", status: "अपडेटेड" },
+            { title: "प्रैक्टिस शीट (DPP)", detail: "Organic Chemistry शीट #11 आज रात तक", status: "बाकी" },
+          ],
+        },
+        {
+          id: "parent",
+          title: "पैरेंट्स",
+          roleTag: "घर से जानकारी",
+          summary: "अटेंडेंस, नंबर और फीस रसीद फोन पर देखें",
+          screenTitle: "पैरेंट पोर्टल",
+          actions: [
+            "अपने बच्चे से जुड़े मोबाइल OTP से सुरक्षित लॉगिन करें",
+            "रोज़ की अटेंडेंस, टेस्ट रिजल्ट और बाकी फीस देखें",
+            "UPI पेमेंट रेफरेंस भेजें और रसीद डाउनलोड करें",
+          ],
+          previewRows: [
+            { title: "अटेंडेंस अलर्ट", detail: "आज सुबह फिजिक्स क्लास में उपस्थित", status: "उपस्थित" },
+            { title: "टेस्ट रिजल्ट", detail: "फिजिक्स टेस्ट 3 में 84 / 100 (+9%)", status: "देखा गया" },
+            { title: "टर्म 2 फीस", detail: "सीधा UPI रेफरेंस जमा हुआ", status: "रसीद तैयार" },
           ],
         },
       ],
-      directorMock: {
-        kpis: [
-          { label: "कुल स्टूडेंट्स", value: "486", delta: "इस महीने +38 नए" },
-          { label: "फीस जमा हुई", value: "₹6,42,000", delta: "लक्ष्य का 85%" },
-          { label: "बाकी फीस", value: "₹1,14,000", delta: "42 रिमाइंडर भेजे" },
-          { label: "आज की अटेंडेंस", value: "93.2%", delta: "8 बैच दर्ज" },
-        ],
-        chartTitle: "महीने के हिसाब से फीस कलेक्शन बनाम बाकी फीस",
-        chartMonths: [
-          { label: "जुलाई", collected: 68, pending: 22 },
-          { label: "अगस्त", collected: 74, pending: 18 },
-          { label: "सितं", collected: 80, pending: 16 },
-          { label: "अक्टू", collected: 88, pending: 14 },
-          { label: "नवं", collected: 92, pending: 12 },
-        ],
-        collectedLegend: "जमा हुई",
-        pendingLegend: "बाकी",
-        staffTitle: "स्टाफ की ज़िम्मेदारियां और अटेंडेंस",
-        staffRows: [
-          {
-            name: "प्रो. अरविंद देशमुख",
-            role: "सीनियर फिजिक्स टीचर",
-            duty: "JEE बैच A व B · मॉक टेस्ट",
-            attendance: "कैंपस पर दर्ज · 08:15 AM",
-          },
-          {
-            name: "स्नेहा कुलकर्णी",
-            role: "एडमिशन व ऑफिस स्टाफ",
-            duty: "इन्क्वायरी फॉलो-अप व फीस रसीद",
-            attendance: "कैंपस पर दर्ज · 09:02 AM",
-          },
-          {
-            name: "रोहन पाटिल",
-            role: "अटेंडेंस कोऑर्डिनेटर",
-            duty: "सुबह व शाम बैच अटेंडेंस",
-            attendance: "लोकेशन + फोटो चेक",
-            planned: true,
-          },
-        ],
-        employeeAttendanceTitle: "लोकेशन और कैमरे से स्टाफ अटेंडेंस",
-        employeeAttendanceNote:
-          "कर्मचारी अपने फोन कैमरे से समय के साथ फोटो लेते हैं ताकि डायरेक्टर कैंपस उपस्थिति देख सकें।",
-      },
-      parentMock: {
-        studentHeader: "आरव शर्मा · क्लास 11 JEE बैच",
-        batchLabel: "सुबह का बैच · मेन कैंपस",
-        attendanceTitle: "इस हफ्ते की अटेंडेंस",
-        attendanceSummary: "6 में से 5 दिन उपस्थित (सोम–शनि)",
-        attendanceDays: [
+    },
+    finance: {
+      eyebrow: "पूरा वित्तीय नियंत्रण",
+      heading: "अपनी आमदनी जानें। फीस कलेक्शन में हमेशा आगे रहें।",
+      subheading:
+        "तुरंत देखें कि कितनी फीस आ चुकी है, कितनी बाकी है और कौन से UPI या बैंक पेमेंट वेरिफाई होने हैं — बिना किसी पेमेंट गेटवे कमीशन के।",
+      bullets: [
+        "हर कोर्स के लिए फीस प्लान और किस्तों का शेड्यूल सेट करें।",
+        "सीधे अपने इंस्टीट्यूट के UPI ID या बैंक खाते में फीस लें और डुप्लीकेट रेफरेंस से बचें।",
+        "मासिक कलेक्शन ट्रेंड, अगली किस्त की तारीख और पक्की रसीदें देखें।",
+      ],
+      windowTitle: "फीस और कलेक्शन डैशबोर्ड",
+      cards: [
+        { label: "कुल फीस जमा", value: "₹6,42,000", sub: "148 इनवॉइस पर" },
+        { label: "बाकी फीस", value: "₹1,14,000", sub: "24 किस्तें बाकी" },
+        { label: "कलेक्शन दर", value: "84.9%", sub: "पिछले महीने से +6.2%" },
+      ],
+      chartTitle: "जमा फीस बनाम बाकी फीस (मासिक ट्रेंड)",
+      months: [
+        { label: "जुलाई", paid: 66, pending: 24 },
+        { label: "अगस्त", paid: 72, pending: 20 },
+        { label: "सितं", paid: 78, pending: 17 },
+        { label: "अक्टू", paid: 85, pending: 14 },
+        { label: "नवं", paid: 92, pending: 11 },
+      ],
+      paidLegend: "जमा हुई",
+      pendingLegend: "बाकी",
+      queueTitle: "ताज़ा पेमेंट वेरिफिकेशन लिस्ट",
+      queueRows: [
+        {
+          student: "आरव शर्मा",
+          installment: "टर्म 2 · अर्जुन JEE",
+          ref: "UPI Ref 432910884122",
+          amount: "₹25,000",
+          status: "चेक बाकी",
+        },
+        {
+          student: "अनन्या पाटिल",
+          installment: "एडमिशन · संकल्प NEET",
+          ref: "NEFT Ref HDFC902184",
+          amount: "₹45,000",
+          status: "रसीद जारी",
+        },
+        {
+          student: "कबीर जोशी",
+          installment: "टर्म 1 · फाउंडेशन",
+          ref: "UPI Ref 432901129844",
+          amount: "₹18,000",
+          status: "रसीद जारी",
+        },
+      ],
+    },
+    staff: {
+      eyebrow: "टीम को व्यवस्थित रखें",
+      heading: "हर कर्मचारी और टीचर को साफ ज़िम्मेदारी सौंपें",
+      subheading:
+        "डायरेक्टर टीचर्स, काउंसलर्स और ऑफिस स्टाफ को अलग-अलग रोल में जोड़ सकते हैं — ताकि हर कोई अपनी ज़िम्मेदारी जाने और बार-बार पूछना न पड़े।",
+      bullets: [
+        "सुरक्षित ईमेल इनवाइट लिंक से डायरेक्टर और स्टाफ अकाउंट बनाएं।",
+        "अलग रोल तय करें: डायरेक्टर, मैनेजमेंट, काउंसलर और टीचर।",
+        "हर ब्रांच के हिसाब से स्टाफ का दायरा साफ रखें।",
+      ],
+      windowTitle: "स्टाफ व ज़िम्मेदारी डायरेक्टरी",
+      addButtonLabel: "रोल के अनुसार एक्सेस",
+      columns: ["कर्मचारी का नाम", "तय रोल", "मुख्य ज़िम्मेदारी", "ब्रांच व स्टेटस"],
+      rows: [
+        {
+          name: "प्रो. अरविंद देशमुख",
+          role: "टीचर",
+          responsibility: "फिजिक्स बैच · टेस्ट व प्रैक्टिस शीट",
+          branch: "मेन कैंपस · सक्रिय",
+          status: "सक्रिय",
+        },
+        {
+          name: "स्नेहा कुलकर्णी",
+          role: "काउंसलर",
+          responsibility: "एडमिशन CRM व इन्क्वायरी फॉलो-अप",
+          branch: "मेन कैंपस · सक्रिय",
+          status: "सक्रिय",
+        },
+        {
+          name: "विक्रम जोशी",
+          role: "मैनेजमेंट",
+          responsibility: "फीस बिल व UPI वेरिफिकेशन",
+          branch: "मेन कैंपस · सक्रिय",
+          status: "सक्रिय",
+        },
+        {
+          name: "डॉ. मीरा देशमुख",
+          role: "डायरेक्टर",
+          responsibility: "ब्रांच निगरानी व स्कॉलरशिप",
+          branch: "वेस्ट ब्रांच · आमंत्रित",
+          status: "आमंत्रित",
+        },
+      ],
+    },
+    parentStudent: {
+      eyebrow: "पैरेंट्स निश्चिंत। स्टूडेंट्स जवाबदेह।",
+      heading: "परिवारों को घर बैठे पूरी स्पष्टता दें — बिना रोज़ फोन कॉल्स के",
+      subheading:
+        "पैरेंट्स फोन पर अटेंडेंस, टेस्ट के नंबर, होमवर्क और फीस रसीद देखते हैं, जबकि स्टूडेंट्स टेस्ट देने और कमज़ोर टॉपिक सुधारने पर ध्यान लगाते हैं।",
+      photoAlt: "घर पर पढ़ाई की प्रगति साथ देखते भारतीय अभिभावक और छात्र",
+      photoCaption: "घर पर पारदर्शी अपडेट से परिवारों का भरोसा मजबूत होता है।",
+      parentTab: "पैरेंट पोर्टल स्क्रीन",
+      studentTab: "स्टूडेंट पोर्टल स्क्रीन",
+      parentScreen: {
+        header: "आरव शर्मा · क्लास 11 JEE",
+        sub: "सुबह का बैच · मेन कैंपस",
+        attendanceLabel: "इस हफ्ते की अटेंडेंस",
+        attendanceSummary: "6 में से 5 दिन उपस्थित",
+        days: [
           { day: "सोम", status: "P" },
           { day: "मंगल", status: "P" },
           { day: "बुध", status: "A" },
@@ -1266,285 +1254,146 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           { day: "शुक्र", status: "P" },
           { day: "शनि", status: "P" },
         ],
-        testTitle: "पिछले टेस्ट के नंबर",
-        testRows: [
-          { test: "फिजिक्स यूनिट टेस्ट 3", score: "84 / 100", trend: "पिछले से +9% सुधार" },
-          { test: "केमिस्ट्री मॉक 2", score: "78 / 100", trend: "पिछले से +4% सुधार" },
-          { test: "मैथ्स साप्ताहिक टेस्ट", score: "71 / 100", trend: "Calculus में अभ्यास ज़रूरी" },
+        marksTitle: "हाल के टेस्ट रिजल्ट",
+        marks: [
+          { exam: "फिजिक्स यूनिट टेस्ट 3", score: "84 / 100", trend: "पिछले से +9%" },
+          { exam: "केमिस्ट्री मॉक 2", score: "78 / 100", trend: "पिछले से +4%" },
         ],
-        remarkTitle: "टीचर का रिमार्क",
-        remarkText:
-          "\"इस हफ्ते आरव की Mechanics की स्पीड अच्छी हुई है। शनिवार से पहले Calculus के 20 सवाल पूरे करें।\"",
-        remarkAuthor: "प्रो. अरविंद देशमुख · फिजिक्स टीचर",
-        homeworkTitle: "होमवर्क की स्थिति",
-        homeworkRows: [
-          { title: "फिजिक्स शीट #14 — Kinematics", status: "जमा हो गया" },
-          { title: "मैथ्स प्रैक्टिस — Limits", status: "बाकी है" },
+        remarkTitle: "एकेडमिक टिप्पणी",
+        remarkQuote:
+          "\"इस हफ्ते Mechanics की स्पीड बेहतर हुई है। आगे Calculus प्रैक्टिस शीट पर ध्यान दें।\"",
+        remarkBy: "फिजिक्स टीचर",
+        homeworkTitle: "प्रैक्टिस शीट (DPPs)",
+        homeworks: [
+          { name: "Kinematics शीट #14", state: "जमा" },
+          { name: "Calculus रिविज़न #4", state: "बाकी" },
         ],
-        feeTitle: "फीस की स्थिति",
-        feeAmount: "टर्म 2 किस्त: ₹25,000",
-        feeStatus: "रिमाइंडर भेजा गया · इंस्टीट्यूट UPI से भरें",
-        feeAction: "टर्म 1 जमा (₹30,000) · रसीद तैयार",
+        feeTitle: "फीस अपडेट",
+        feeDetail: "टर्म 2 बाकी: ₹25,000 · इंस्टीट्यूट UPI से भरें",
+        feePaid: "टर्म 1 (₹30,000) जमा · रसीद उपलब्ध",
       },
-      studentMock: {
-        greeting: "स्वागत है, आरव · लेवल A",
-        levelPill: "लक्ष्य: JEE Main और Advanced",
-        resultsTitle: "आपके नंबरों में सुधार",
-        resultsChart: [
+      studentScreen: {
+        header: "आरव शर्मा · प्लेसमेंट लेवल A",
+        badge: "JEE Main व Advanced",
+        examCardTitle: "ऑनलाइन टेस्ट तैयार है",
+        examCardName: "फिजिक्स व केमिस्ट्री कम्बाइंड मॉक",
+        examCardMeta: "90 मिनट · कैमरा व फोकस निगरानी चालू",
+        progressTitle: "समय के साथ नंबरों में सुधार",
+        scores: [
           { label: "टेस्ट 1", pct: 64 },
           { label: "टेस्ट 2", pct: 71 },
           { label: "टेस्ट 3", pct: 76 },
           { label: "टेस्ट 4", pct: 84 },
         ],
-        upcomingTestTitle: "आने वाला ऑनलाइन टेस्ट",
-        upcomingTestName: "फिजिक्स और केमिस्ट्री कम्बाइंड मॉक",
-        upcomingTestMeta: "90 मिनट · कैमरा निगरानी चालू",
-        upcomingTestTimer: "02 घंटे : 15 मिनट में शुरू",
-        homeworkTitle: "बाकी होमवर्क और प्रैक्टिस",
-        homeworkItems: [
-          { task: "Calculus कमज़ोर टॉपिक प्रैक्टिस शीट", due: "आज शाम तक" },
-          { task: "Organic Chemistry शीट #11", due: "कल तक" },
+        practiceTitle: "कमज़ोर टॉपिक की एक्स्ट्रा प्रैक्टिस",
+        practices: [
+          { name: "Rotational Mechanics ड्रिल", tag: "रिमेडियल प्लान" },
+          { name: "Organic Mechanisms DPP #11", tag: "असाइन किया गया" },
         ],
-        doubtTitle: "टीचर से डाउट पूछें",
-        doubtQuestion: "वेज पर दो ब्लॉक साथ फिसलें तो टेंशन कैसे निकालें?",
-        doubtReply: "टीचर का जवाब: दोनों ब्लॉक के लिए अलग-अलग बल आरेख बनाएं...",
-        competitionTitle: "इंस्टीट्यूट कॉम्पिटिशन लीडरबोर्ड",
-        competitionRows: [
-          { rank: "#1", name: "अनन्या वर्मा", score: "276 / 300" },
-          { rank: "#2", name: "आरव शर्मा (आप)", score: "268 / 300" },
-          { rank: "#3", name: "करण जोशी", score: "261 / 300" },
-        ],
-      },
-      teacherMock: {
-        headerTitle: "आज का टीचर डैशबोर्ड",
-        batches: ["JEE सुबह A", "NEET टारगेट B", "क्लास 10 फाउंडेशन"],
-        attendanceTitle: "बैच अटेंडेंस · JEE सुबह A",
-        attendanceAction: "अटेंडेंस सेव करें",
-        attendanceStudents: [
-          { name: "आरव शर्मा", status: "उपस्थित" },
-          { name: "दिया पटेल", status: "उपस्थित" },
-          { name: "कबीर मेहता", status: "अनुपस्थित (पैरेंट को सूचना)" },
-        ],
-        attentionTitle: "जिन स्टूडेंट्स पर खास ध्यान देना है",
-        attentionRows: [
-          {
-            student: "कबीर मेहता",
-            topic: "3 क्लास छूटीं · Thermodynamics",
-            action: "एक्स्ट्रा प्रैक्टिस भेजें",
-          },
-          {
-            student: "रिया देशमुख",
-            topic: "Rotational Motion में कम नंबर",
-            action: "पैरेंट को रिमार्क भेजें",
-          },
-        ],
-        homeworkTitle: "आज दिया गया होमवर्क",
-        homeworkText: "32 में से 24 स्टूडेंट्स ने Electrostatics शीट #8 जमा की",
-        doubtTitle: "स्टूडेंट्स के डाउट",
-        doubtText: "3 पढ़ाई से जुड़े सवाल आपके जवाब के इंतज़ार में हैं",
+        noteTitle: "निष्पक्ष ऑनलाइन परीक्षा",
+        noteText: "टेस्ट के दौरान सही जवाब छिपे रहते हैं और कॉपी अपने आप चेक होती है।",
       },
     },
-    spotlights: {
-      eyebrow: "हर पोर्टल के भीतर क्या है",
-      heading: "भारतीय कोचिंग इंस्टीट्यूट के असली रोज़मर्रा काम के हिसाब से बनाया गया",
-      director: {
-        badge: "A. डायरेक्टर पोर्टल",
-        title: "स्टाफ, रोज़ के काम, अटेंडेंस और हिसाब पर पूरा नियंत्रण",
-        subtitle:
-          "बिना अलग-अलग रजिस्टर देखे या कर्मचारियों से बार-बार रिपोर्ट मांगे अपने पूरे इंस्टीट्यूट की हालत तुरंत समझें।",
-        groups: [
-          {
-            heading: "कर्मचारी और स्टाफ मैनेजमेंट",
-            points: [
-              { text: "टीचर, काउंसलर और ऑफिस स्टाफ जोड़ें व अलग काम सौंपें" },
-              { text: "किसी खास कर्मचारी को अटेंडेंस या फीस वेरिफिकेशन की ज़िम्मेदारी दें" },
-              { text: "हर ब्रांच में किस कर्मचारी को क्या काम मिला है, वह मॉनिटर करें" },
-            ],
-          },
-          {
-            heading: "इंस्टीट्यूट के रोज़ के काम",
-            points: [
-              { text: "नए एडमिशन, इन्क्वायरी फॉलो-अप और बैच एडमिशन संभालें" },
-              { text: "बैच, क्लासेस और ज़रूरी सूचनाएं मैनेज करें" },
-              { text: "बाकी फीस के लिए पैरेंट्स को रिमाइंडर और नोटिफिकेशन भेजें" },
-              { text: "बैच के लिए साफ टाइमटेबल मैनेजमेंट", planned: true },
-            ],
-          },
-          {
-            heading: "लोकेशन और कैमरे से कर्मचारी अटेंडेंस",
-            planned: true,
-            points: [
-              { text: "कर्मचारी के इंस्टीट्यूट पहुंचने पर लोकेशन-आधारित अटेंडेंस", planned: true },
-              { text: "फोन कैमरे से समय और तारीख वाली लाइव फोटो रिकॉर्ड", planned: true },
-              { text: "डायरेक्टर के लिए पूरी स्टाफ अटेंडेंस रिपोर्ट", planned: true },
-            ],
-          },
-          {
-            heading: "विज़ुअल डैशबोर्ड और रिपोर्ट",
-            points: [
-              { text: "कुल स्टूडेंट्स, नए एडमिशन और रोज़ की अटेंडेंस देखें" },
-              { text: "आई हुई फीस, बाकी फीस और कुल आमदनी की साफ रिपोर्ट" },
-              { text: "हर बैच और हर स्टूडेंट के टेस्ट रिजल्ट की तुलना" },
-            ],
-          },
-        ],
-      },
-      parent: {
-        badge: "B. पैरेंट पोर्टल",
-        title: "पैरेंट्स को हर दिन अपने बच्चे की पढ़ाई से जोड़े रखें",
-        quote:
-          "\"बच्चा इंस्टीट्यूट में क्या कर रहा है, उसकी पढ़ाई कैसी चल रही है — सब जानिए अपने फोन से।\"",
-        groups: [
-          {
-            heading: "अटेंडेंस की पूरी नज़र",
-            points: [
-              { text: "रोज़ का उपस्थित/अनुपस्थित स्टेटस और पूरा पुराना रिकॉर्ड" },
-              { text: "बार-बार होने वाली छुट्टियां तुरंत पता चलती हैं" },
-            ],
-          },
-          {
-            heading: "पढ़ाई में सुधार और होमवर्क",
-            points: [
-              { text: "हर टेस्ट के नंबर, पिछला इतिहास और विषय-वार प्रगति" },
-              { text: "टीचर की टिप्पणी और पूरा व बाकी होमवर्क स्टेटस" },
-            ],
-          },
-          {
-            heading: "फीस अपडेट्स और संवाद",
-            points: [
-              { text: "फीस रिमाइंडर, UPI पेमेंट कन्फर्मेशन और रसीद इतिहास" },
-              { text: "इंस्टीट्यूट की ज़रूरी सूचनाएं और टीचर्स के अपडेट्स" },
-            ],
-          },
-        ],
-      },
-      student: {
-        badge: "C. स्टूडेंट पोर्टल",
-        title: "स्टूडेंट्स को लगातार टेस्ट देने, सुधारने और आगे बढ़ने की प्रेरणा दें",
-        quote: "\"पढ़ो, टेस्ट दो, अपनी प्रोग्रेस देखो और कॉम्पिटिशन में आगे बढ़ो।\"",
-        groups: [
-          {
-            heading: "रिजल्ट और कमज़ोर टॉपिक सुधार",
-            points: [
-              { text: "नए और पुराने टेस्ट नंबरों की तुलना करके सुधार देखें" },
-              { text: "कमज़ोर विषय पहचानें और अलग प्रैक्टिस शीट पाएं" },
-            ],
-          },
-          {
-            heading: "ऑनलाइन और निगरानी वाले टेस्ट",
-            points: [
-              { text: "साफ निर्देश, काउंटडाउन टाइमर और समयबद्ध ऑनलाइन परीक्षा" },
-              { text: "जहां चालू हो, वहां कैमरा निगरानी के साथ निष्पक्ष टेस्ट" },
-            ],
-          },
-          {
-            heading: "डाउट पूछना और कॉम्पिटिशन",
-            planned: true,
-            points: [
-              { text: "होमवर्क और प्रैक्टिस असाइनमेंट एक जगह देखें" },
-              { text: "टीचर्स से पढ़ाई के डाउट पूछें और मार्गदर्शन पाएं", planned: true },
-              {
-                text: "इंस्टीट्यूट की इनाम वाली ऑनलाइन प्रतियोगिताओं व रैंकिंग में भाग लें",
-                planned: true,
-              },
-            ],
-          },
-        ],
-      },
-      teacher: {
-        badge: "D. टीचर पोर्टल",
-        title: "टीचर्स का काम व्यवस्थित और असरदार बनाएं",
-        quote:
-          "\"रजिस्टर संभालने में कम समय लगाएं और स्टूडेंट्स को सिखाने पर ज़्यादा ध्यान दें।\"",
-        points: [
-          { text: "स्टूडेंट्स की अटेंडेंस लगाएं और अपने बैच संभालें" },
-          { text: "होमवर्क और प्रैक्टिस शीट आसानी से भेजें" },
-          { text: "ऑनलाइन टेस्ट बनाएं और परफॉर्मेंस जांचें" },
-          { text: "कमज़ोर स्टूडेंट्स को पहचानें और अलग-अलग रिमार्क लिखें" },
-          { text: "पैरेंट्स के साथ बच्चे की पढ़ाई के अपडेट शेयर करें" },
-          { text: "स्टूडेंट्स के डाउट का जवाब सीधे एक लिस्ट में दें", planned: true },
-        ],
-      },
+    teacher: {
+      eyebrow: "टीचर्स का ध्यान सिर्फ पढ़ाने पर",
+      heading: "रजिस्टर का बोझ कम। स्टूडेंट्स को आगे बढ़ाने में ज़्यादा समय।",
+      subheading:
+        "टीचर्स बैच अटेंडेंस दर्ज करते हैं, रोज़ाना प्रैक्टिस शीट देते हैं, टॉपिक-टैग्ड टेस्ट बनाते हैं और कमज़ोर स्टूडेंट्स को तुरंत पहचानते हैं।",
+      photoAlt: "आधुनिक क्लासरूम में बोर्ड पर स्टूडेंट्स को पढ़ाते भारतीय शिक्षक",
+      photoCaption: "व्यवस्थित टीचर टूल्स से क्लासरूम का हर मिनट असरदार बनता है।",
+      bullets: [
+        "कुछ सेकंड में बैच अटेंडेंस लगाएं जो पैरेंट्स को भी दिखे।",
+        "सुरक्षित उत्तर कुंजी के साथ विषय व टॉपिक के अनुसार सवाल सेव करें।",
+        "कम नंबर वाले टॉपिक पर तुरंत एक्स्ट्रा प्रैक्टिस प्लान भेजें।",
+      ],
+      windowTitle: "टीचर पोर्टल · फैकल्टी स्क्रीन",
+      batches: ["JEE सुबह A", "NEET टारगेट B", "फाउंडेशन 10"],
+      attendanceTitle: "बैच अटेंडेंस · JEE सुबह A",
+      attendanceList: [
+        { name: "आरव शर्मा", status: "उपस्थित" },
+        { name: "अनन्या पाटिल", status: "उपस्थित" },
+        { name: "कबीर जोशी", status: "अनुपस्थित" },
+      ],
+      dppTitle: "रोज़ाना प्रैक्टिस शीट (DPPs)",
+      dppSummary: "30 में से 24 स्टूडेंट्स ने Electrostatics शीट #8 जमा की",
+      remedialTitle: "कमज़ोर टॉपिक सुधार सूची",
+      remedialRows: [
+        { name: "कबीर जोशी", gap: "Thermodynamics में कम सटीकता", plan: "रिमेडियल शीट भेजी" },
+        { name: "रिया देशमुख", gap: "Rotational Motion रिविज़न", plan: "लेवल बैंड B" },
+      ],
     },
     workflow: {
-      eyebrow: "इंस्टीट्यूट की असली कहानी",
-      heading:
-        "सोचिए — बिना रजिस्टर, बिखरे मैसेज और अलग-अलग रिपोर्ट मांगे पूरा इंस्टीट्यूट चलाना कैसा होगा।",
+      eyebrow: "एडमिशन से रिजल्ट तक",
+      heading: "पहली इन्क्वायरी से फीस कलेक्शन तक एक जुड़ा हुआ सिस्टम",
       subheading:
-        "देखिए कैसे एक स्टूडेंट का पूरा सफर एडमिशन स्टाफ, टीचर्स, पैरेंट्स और डायरेक्टर डैशबोर्ड पर अपने आप जुड़ जाता है।",
+        "नीचे किसी भी चरण पर क्लिक करके देखें कि पूरा इंस्टीट्यूट अपने आप कैसे तालमेल में रहता है।",
       playLabel: "ऑटो-प्ले चलाएं",
       pauseLabel: "रोकें",
       steps: [
         {
           stepNumber: "01",
-          actor: "पब्लिक वेबसाइट",
-          title: "नई एडमिशन इन्क्वायरी आती है",
-          detail: "पैरेंट आपके इंस्टीट्यूट की वेबसाइट से ऑनलाइन इन्क्वायरी भरते हैं।",
+          actor: "वेबसाइट",
+          title: "इन्क्वायरी",
+          detail: "पैरेंट आपकी वेबसाइट से ट्रैकिंग कोड के साथ एडमिशन इन्क्वायरी भरते हैं।",
         },
         {
           stepNumber: "02",
-          actor: "एडमिशन टीम",
-          title: "काउंसलर फॉलो-अप करते हैं",
-          detail: "स्टाफ कॉल रिकॉर्ड करता है और एडमिशन टेस्ट की तारीख तय करता है।",
+          actor: "काउंसलर",
+          title: "एडमिशन",
+          detail: "स्टाफ कॉल फॉलो-अप लिखते हैं, टेस्ट तय करते हैं और एडमिशन पूरा करते हैं।",
         },
         {
           stepNumber: "03",
-          actor: "डायरेक्टर / एडमिन",
-          title: "स्टूडेंट बैच में जुड़ता है",
-          detail: "एडमिशन के बाद स्टूडेंट सही बैच और फीस प्लान में जुड़ जाता है।",
+          actor: "डायरेक्टर",
+          title: "बैच अलॉटमेंट",
+          detail: "स्टूडेंट को सही बैच, ब्रांच और फीस किस्त प्लान में जोड़ा जाता है।",
         },
         {
           stepNumber: "04",
-          actor: "टीचर / स्टाफ",
-          title: "अटेंडेंस दर्ज होती है",
-          detail: "कागज़ के रजिस्टर के बिना कुछ सेकंड में रोज़ की अटेंडेंस लगती है।",
+          actor: "टीचर",
+          title: "अटेंडेंस",
+          detail: "बिना कागज़ के रजिस्टर के कुछ सेकंड में रोज़ की अटेंडेंस लगती है।",
         },
         {
           stepNumber: "05",
           actor: "टीचर",
-          title: "होमवर्क दिया जाता है",
-          detail: "टीचर प्रैक्टिस शीट भेजते हैं और देखते हैं किसने जमा किया।",
+          title: "होमवर्क (DPP)",
+          detail: "प्रैक्टिस शीट भेजी जाती हैं और जमा होने का स्टेटस ट्रैक होता है।",
         },
         {
           stepNumber: "06",
           actor: "स्टूडेंट",
-          title: "स्टूडेंट ऑनलाइन टेस्ट देता है",
-          detail: "सही जवाब सुरक्षित रखते हुए समयबद्ध और निष्पक्ष परीक्षा होती है।",
+          title: "ऑनलाइन टेस्ट",
+          detail: "सुरक्षित उत्तरों और समयबद्ध टाइमर के साथ स्टूडेंट टेस्ट देता है।",
         },
         {
           stepNumber: "07",
-          actor: "सिस्टम + टीचर",
-          title: "रिजल्ट और कमज़ोर टॉपिक दिखते हैं",
-          detail: "नंबर अपने आप चेक होते हैं और कमज़ोर टॉपिक सामने आ जाते हैं।",
+          actor: "एकेडमिक्स",
+          title: "रिजल्ट व लेवल",
+          detail: "नंबर, बैच लेवल, स्कॉलरशिप स्लैब और कमज़ोर टॉपिक अपने आप दिखते हैं।",
         },
         {
           stepNumber: "08",
           actor: "पैरेंट पोर्टल",
-          title: "पैरेंट्स को तुरंत अपडेट मिलता है",
-          detail: "पैरेंट्स फोन पर बच्चे की अटेंडेंस, नंबर और टीचर की टिप्पणी देखते हैं।",
+          title: "पैरेंट अपडेट",
+          detail: "पैरेंट्स घर से फोन पर अटेंडेंस, नंबर और पढ़ाई के अपडेट्स देखते हैं।",
         },
         {
           stepNumber: "09",
-          actor: "फीस और अकाउंट्स",
-          title: "पैरेंट को फीस रिमाइंडर जाता है",
-          detail: "पैरेंट सीधे इंस्टीट्यूट UPI/बैंक से भुगतान करते हैं और पक्की रसीद पाते हैं।",
-        },
-        {
-          stepNumber: "10",
-          actor: "डायरेक्टर डैशबोर्ड",
-          title: "डायरेक्टर सब कुछ एक जगह देखते हैं",
-          detail: "एडमिशन, अटेंडेंस, रिजल्ट और फीस के आंकड़े बिना किसी से पूछे तैयार रहते हैं।",
+          actor: "फीस डेस्क",
+          title: "फीस कलेक्शन",
+          detail: "पैरेंट UPI/बैंक रेफरेंस भरते हैं और वेरिफाइड रसीद पाते हैं।",
         },
       ],
     },
     websiteAndMobile: {
-      websiteBadge: "इंस्टीट्यूट वेबसाइट और ब्रांडिंग",
+      websiteBadge: "प्रोफेशनल डिजिटल पहचान",
       websiteHeading:
-        "अपने इंस्टीट्यूट के नाम वाली वेबसाइट पाएं — जो सीधे एडमिशन लिस्ट से जुड़ी हो",
+        "डेस्कटॉप और मोबाइल पर अपने इंस्टीट्यूट की खुद की ब्रांडेड वेबसाइट पाएं",
       websiteDescription:
-        "अपने कोर्स, टीचर्स, सूचनाएं और पैरेंट्स की अनुमति वाले टॉपर रिजल्ट अपनी खुद की वेबसाइट पर दिखाएं। वेबसाइट की हर इन्क्वायरी सीधे आपकी एडमिशन टीम के पास आती है।",
+        "अपने कोर्स, टीचर्स, सूचनाएं और पैरेंट्स की अनुमति वाले टॉपर रिजल्ट पेशेवर अंदाज में दिखाएं — जो सीधे आपकी एडमिशन लिस्ट से जुड़े रहते हैं।",
       previewThemeLabel: "रंग बदलकर देखें:",
-      liveTag: "जुड़ी हुई वेबसाइट",
+      liveTag: "ब्रांडेड वेबसाइट",
       themes: [
         {
           id: "indigo",
@@ -1554,9 +1403,9 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           hex: "#4338ca",
           bgClass: "bg-indigo-600",
           admissionsTag: "एडमिशन शुरू · 2026–27",
-          heroTitle: "व्यक्तिगत ध्यान के साथ क्लासरूम और ऑनलाइन कोचिंग",
+          heroTitle: "JEE, NEET और फाउंडेशन के लिए व्यवस्थित कोचिंग",
           heroSubtitle:
-            "बैच का समय देखें, हमारे टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
+            "बैच का समय देखें, अनुभवी टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
         },
         {
           id: "emerald",
@@ -1566,222 +1415,122 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
           hex: "#047857",
           bgClass: "bg-emerald-700",
           admissionsTag: "एडमिशन शुरू · 2026–27",
-          heroTitle: "साप्ताहिक मॉक टेस्ट के साथ मेडिकल की पक्की तैयारी",
+          heroTitle: "नियमित मॉक टेस्ट के साथ मेडिकल प्रवेश की पक्की तैयारी",
           heroSubtitle:
-            "बैच का समय देखें, हमारे टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
+            "बैच का समय देखें, अनुभवी टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
         },
         {
           id: "slate",
-          name: "क्लासिक डार्क",
+          name: "एग्जीक्यूटिव डार्क",
           institute: "Vanguard Career Academy",
           slug: "vanguard-academy",
           hex: "#0f172a",
           bgClass: "bg-slate-900",
           admissionsTag: "एडमिशन शुरू · 2026–27",
-          heroTitle: "नियमित पैरेंट्स अपडेट्स के साथ फोकस्ड एग्जाम तैयारी",
+          heroTitle: "पैरेंट्स अपडेट्स के साथ फोकस्ड एकेडमिक मार्गदर्शन",
           heroSubtitle:
-            "बैच का समय देखें, हमारे टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
+            "बैच का समय देखें, अनुभवी टीचर्स से जुड़ें, वेरिफाइड रिजल्ट देखें और ऑनलाइन एडमिशन इन्क्वायरी भेजें।",
         },
       ],
       websiteBlocks: [
-        {
-          title: "कोर्स और बैच की जानकारी",
-          desc: "एग्जाम, योग्यता और बैच का समय साफ दिखाएं",
-        },
-        {
-          title: "टीचर्स का परिचय",
-          desc: "अपनी फैकल्टी का विषय और अनुभव दिखाएं",
-        },
-        {
-          title: "अनुमति वाले टॉपर रिजल्ट",
-          desc: "पैरेंट्स की अनुमति के बाद ही रिजल्ट दिखाएं",
-        },
+        { title: "कोर्स व बैच", desc: "एग्जाम, योग्यता और समय की साफ जानकारी" },
+        { title: "फैकल्टी परिचय", desc: "टीचर्स का अनुभव और विषय विशेषज्ञता" },
+        { title: "अनुमति वाले रिजल्ट", desc: "पैरेंट अनुमति के बाद टॉपर सूची" },
       ],
-      mobileBadge: "हर मोबाइल फोन पर आसान",
-      mobileHeading: "पैरेंट्स, स्टूडेंट्स, टीचर्स और स्टाफ के लिए फोन पर बेहद सरल",
-      mobileDescription:
-        "भारी ऐप डाउनलोड की ज़रूरत नहीं। हर कोई अपने मोबाइल के ब्राउज़र में बड़े बटन और साफ स्क्रीन के साथ पूरा पोर्टल आसानी से चला सकता है।",
-      phoneHeaderSub: "पैरेंट और स्टूडेंट मोबाइल व्यू",
-      phoneHeaderTitle: "आज की जानकारी",
-      phoneCards: [
-        {
-          label: "सुबह की अटेंडेंस",
-          title: "उपस्थित दर्ज · फिजिक्स क्लास",
-        },
-        {
-          label: "होमवर्क व प्रैक्टिस",
-          title: "Kinematics की प्रैक्टिस शीट आज रात तक जमा करें",
-        },
-        {
-          label: "फीस किस्त",
-          title: "UPI रेफरेंस नंबर डालें या रसीद देखें",
-        },
-      ],
-    },
-    capabilities: {
-      eyebrow: "अन्य ज़रूरी सुविधाएं",
-      heading: "एक या अनेक ब्रांच वाले कोचिंग इंस्टीट्यूट्स के लिए पूरा सपोर्ट",
-      subheading:
-        "मौजूदा उपलब्ध सुविधाओं के साथ-साथ आने वाले नए फीचर्स की साफ जानकारी।",
-      items: [
-        {
-          title: "एक से ज़्यादा ब्रांच और कैंपस",
-          tag: "उपलब्ध",
-          description:
-            "अपनी सभी ब्रांच को एक ही इंस्टीट्यूट अकाउंट में जोड़ें और कम्बाइंड रिपोर्ट देखें।",
-        },
-        {
-          title: "एडमिशन और इन्क्वायरी ट्रैकिंग",
-          tag: "उपलब्ध",
-          description:
-            "वेबसाइट इन्क्वायरी सेव करें, काउंसलर को काम सौंपें और टेस्ट के बाद एडमिशन पूरा करें।",
-        },
-        {
-          title: "स्कॉलरशिप और कमज़ोर टॉपिक मदद",
-          tag: "उपलब्ध",
-          description:
-            "डायरेक्टर की मंज़ूरी से मेरिट स्कॉलरशिप दें और कमज़ोर टॉपिक पर अलग प्रैक्टिस भेजें।",
-        },
-        {
-          title: "ऑनलाइन टेस्ट और क्वेश्चन बैंक",
-          tag: "उपलब्ध",
-          description:
-            "विषय और टॉपिक के हिसाब से सवाल सेव करें, समयबद्ध टेस्ट लें और तुरंत रिजल्ट पाएं।",
-        },
-        {
-          title: "फीस रिकॉर्ड और UPI वेरिफिकेशन",
-          tag: "उपलब्ध",
-          description:
-            "किस्तें बनाएं, सीधे बैंक या UPI में आई फीस का रेफरेंस चेक करें और रसीद जारी करें।",
-        },
-        {
-          title: "सूचनाएं और पैरेंट अलर्ट्स",
-          tag: "उपलब्ध",
-          description:
-            "छुट्टियों, स्कॉलरशिप टेस्ट और बैच से जुड़ी खबरें सीधे पैरेंट्स व स्टूडेंट्स तक पहुंचाएं।",
-        },
-        {
-          title: "स्टाफ की ज़िम्मेदारियां और एक्सेस",
-          tag: "उपलब्ध",
-          description:
-            "टीचर, काउंसलर और ऑफिस स्टाफ को सिर्फ उनके काम से जुड़ा एक्सेस दें।",
-        },
-        {
-          title: "लोकेशन व फोटो से स्टाफ अटेंडेंस",
-          tag: "जल्द आ रहा है",
-          planned: true,
-          description:
-            "कर्मचारियों के कैंपस पहुंचने पर लोकेशन और कैमरे से फोटो द्वारा उपस्थिति जांचने की आगामी सुविधा।",
-        },
-      ],
+      mobileLabel: "मोबाइल ब्राउज़र व्यू",
     },
     security: {
-      eyebrow: "डेटा सुरक्षा और भरोसा",
-      heading: "आपके इंस्टीट्यूट की हर जानकारी अलग, प्राइवेट और सुरक्षित रहती है",
+      eyebrow: "भरोसा, गोपनीयता और सुरक्षा",
+      heading: "हर इंस्टीट्यूट का डेटा पूरी तरह अलग और सुरक्षित रहता है",
       subheading:
-        "स्टूडेंट्स का डेटा, टेस्ट पेपर और फीस का हिसाब सबसे कीमती होता है। हर इंस्टीट्यूट का रिकॉर्ड दूसरों से पूरी तरह अलग और सुरक्षित रखा जाता है।",
+        "रोल के अनुसार एक्सेस से यह पक्का होता है कि हर व्यक्ति को सिर्फ उसके इंस्टीट्यूट और रोल की जानकारी ही दिखे।",
       items: [
         {
-          title: "हर इंस्टीट्यूट के लिए अलग स्पेस",
-          detail:
-            "कोई दूसरा इंस्टीट्यूट आपके स्टूडेंट्स, इन्क्वायरी या फीस की जानकारी कभी नहीं देख सकता।",
+          title: "हर इंस्टीट्यूट का अलग स्पेस",
+          detail: "कोई दूसरा इंस्टीट्यूट आपके स्टूडेंट्स, इन्क्वायरी या फीस रिकॉर्ड नहीं देख सकता।",
         },
         {
-          title: "सुरक्षित और निष्पक्ष ऑनलाइन टेस्ट",
-          detail:
-            "परीक्षा के दौरान सही जवाब स्टूडेंट्स को नहीं दिखते और कॉपी अपने आप चेक होती है।",
+          title: "रोल के अनुसार स्टाफ एक्सेस",
+          detail: "डायरेक्टर, मैनेजमेंट, काउंसलर, टीचर, स्टूडेंट और पैरेंट सबकी सीमा तय है।",
+        },
+        {
+          title: "सुरक्षित टेस्ट उत्तर कुंजी",
+          detail: "परीक्षा के समय सही जवाब छिपे रहते हैं और स्कोरिंग अपने आप होती है।",
         },
         {
           title: "प्राइवेट डॉक्यूमेंट और फोटो",
-          detail:
-            "एडमिशन फॉर्म, पेमेंट प्रूफ और टेस्ट की फोटो सिर्फ इंस्टीट्यूट के अधिकृत स्टाफ को दिखते हैं।",
+          detail: "पेमेंट प्रूफ, स्टूडेंट डॉक्यूमेंट और टेस्ट फोटो सिर्फ अधिकृत स्टाफ को दिखते हैं।",
         },
         {
-          title: "रिजल्ट दिखाने से पहले पैरेंट की अनुमति",
-          detail:
-            "किसी भी टॉपर का नाम या फोटो वेबसाइट पर तभी दिखता है जब पैरेंट की अनुमति दर्ज हो।",
+          title: "पैरेंट की स्पष्ट अनुमति",
+          detail: "प्रॉक्टरिंग और वेबसाइट पर टॉपर फोटो दिखाने के लिए अभिभावक की अनुमति दर्ज होती है।",
         },
         {
-          title: "हर रोल के लिए साफ सीमा",
-          detail:
-            "डायरेक्टर, स्टाफ, टीचर, स्टूडेंट और पैरेंट सिर्फ अपने रोल से जुड़ी जानकारी देखते हैं।",
-        },
-        {
-          title: "हर मंज़ूरी का पक्का रिकॉर्ड",
-          detail:
-            "फीस अप्रूवल, स्कॉलरशिप फैसले और अकाउंट बदलाव तारीख के साथ सेव रहते हैं।",
+          title: "हर मंज़ूरी का सेव रिकॉर्ड",
+          detail: "फीस वेरिफिकेशन, स्कॉलरशिप और स्टेटस बदलाव तारीख के साथ दर्ज रहते हैं।",
         },
       ],
     },
     pricing: {
-      eyebrow: "आसान प्लान और कीमत",
-      heading: "साफ प्लान — स्टूडेंट फीस लेने पर कोई एक्स्ट्रा कमीशन नहीं",
+      eyebrow: "सरल प्लान",
+      heading: "साफ प्लान — स्टूडेंट फीस पर कोई एक्स्ट्रा कमीशन नहीं",
       subheading:
-        "हर प्लान में आपके इंस्टीट्यूट के चारों पोर्टल, फीस रिकॉर्ड और आपकी खुद की वेबसाइट शामिल है। फीस सीधे आपके अपने बैंक या UPI में आती है।",
+        "हर प्लान में सभी रोल पोर्टल, फीस वेरिफिकेशन और आपके इंस्टीट्यूट की ब्रांडेड वेबसाइट शामिल है।",
       monthlyLabel: "महीने का प्लान",
-      yearlyLabel: "सालाना (2 महीने की बचत)",
+      yearlyLabel: "सालाना (2 महीने शामिल)",
       perMonth: "/ महीना",
       perYear: "/ साल",
       recommended: "सबसे लोकप्रिय",
       cta: "फ्री डेमो बुक करें",
       upToStudents: "स्टूडेंट्स तक",
       storageLabel: "GB डॉक्यूमेंट और फोटो स्टोरेज",
-      coreFeatures: "एडमिशन, अटेंडेंस, प्रैक्टिस शीट और UPI फीस रिकॉर्ड",
-      proctoringFeature: "ऑनलाइन टेस्ट में कैमरा और स्क्रीन निगरानी",
-      customDomainFeature: "अपना खुद का वेबसाइट डोमेन (जैसे youracademy.com)",
-      multiBranchFeature: "एक से ज़्यादा ब्रांच और कम्बाइंड रिपोर्ट",
+      coreFeatures: "एडमिशन CRM, अटेंडेंस, DPPs और UPI फीस रिकॉर्ड",
+      proctoringFeature: "ऑनलाइन टेस्ट कैमरा और फोकस निगरानी",
+      customDomainFeature: "अपना कस्टम वेबसाइट डोमेन",
+      multiBranchFeature: "मल्टी-ब्रांच मैनेजमेंट",
       planNames: {
         starter: "स्टार्टर एकेडमी",
         growth: "ग्रोथ इंस्टीट्यूट",
-        pro: "मल्टी-ब्रांच नेटवर्क",
+        pro: "एंटरप्राइज़ नेटवर्क",
       },
     },
     faq: {
       eyebrow: "अक्सर पूछे जाने वाले सवाल",
-      heading: "कोचिंग डायरेक्टर्स के आम सवाल और उनके सीधे जवाब",
-      subheading:
-        "फ्री डेमो बुक करने से पहले जानें कि InstituteOS आपके इंस्टीट्यूट में कैसे काम करता है।",
+      heading: "कोचिंग डायरेक्टर्स और स्कूल प्रबंधन के आम सवाल",
+      subheading: "लाइव डेमो बुक करने से पहले जरूरी जानकारी।",
       items: [
         {
-          q: "हमारा कोचिंग इंस्टीट्यूट InstituteOS कितने दिनों में शुरू कर सकता है?",
-          a: "ऑनबोर्डिंग के दौरान आपका इंस्टीट्यूट स्पेस तैयार होते ही डायरेक्टर का अकाउंट शुरू हो जाता है। आप तुरंत बैच बना सकते हैं, टीचर्स जोड़ सकते हैं और वेबसाइट लाइव कर सकते हैं।",
+          q: "हमारा इंस्टीट्यूट InstituteOS कितनी जल्दी शुरू कर सकता है?",
+          a: "आपका इंस्टीट्यूट स्पेस तैयार होते ही डायरेक्टर को सुरक्षित अकाउंट सेटअप लिंक मिल जाता है। आप तुरंत बैच बना सकते हैं, टीचर्स जोड़ सकते हैं और वेबसाइट पब्लिश कर सकते हैं।",
         },
         {
-          q: "क्या पैरेंट्स और स्टूडेंट्स को कोई भारी ऐप डाउनलोड करना होगा?",
-          a: "नहीं। InstituteOS हर Android और iPhone के मोबाइल ब्राउज़र में तेज़ी से चलता है, इसलिए फोन में जगह भरने की समस्या नहीं होती।",
+          q: "क्या स्टूडेंट्स या पैरेंट्स को अलग से कोई भारी ऐप इंस्टॉल करना होगा?",
+          a: "नहीं। हर पोर्टल Android और iPhone के मोबाइल ब्राउज़र में तेज़ी से और साफ खुलता है।",
         },
         {
-          q: "क्या स्टूडेंट्स की फीस लेने पर कोई कमीशन या गेटवे चार्ज लगता है?",
-          a: "बिल्कुल नहीं। स्टूडेंट्स और पैरेंट्स सीधे आपके इंस्टीट्यूट के UPI ID या बैंक अकाउंट में फीस भेजते हैं और रेफरेंस नंबर डालते हैं। आप बिना किसी कमीशन के रसीद अप्रूव करते हैं।",
+          q: "क्या स्टूडेंट फीस लेने पर कोई गेटवे कमीशन लगता है?",
+          a: "नहीं। पैरेंट्स व स्टूडेंट्स सीधे आपके इंस्टीट्यूट के UPI ID या बैंक खाते में भुगतान करके रेफरेंस नंबर डालते हैं, जिसे आपका स्टाफ वेरिफाई करके रसीद जारी करता है।",
         },
         {
-          q: "क्या स्टाफ लोकेशन अटेंडेंस, डाउट सेक्शन और कॉम्पिटिशन लीडरबोर्ड अभी उपलब्ध हैं?",
-          a: "ये फीचर्स हमारी आगामी योजना में शामिल हैं और इन्हें पेज पर साफ तौर पर 'जल्द आ रहा है' लिखा गया है। एडमिशन, बैच, स्टूडेंट अटेंडेंस, ऑनलाइन टेस्ट, स्कॉलरशिप, फीस, पैरेंट ट्रैकिंग और वेबसाइट आज ही उपलब्ध हैं।",
-        },
-        {
-          q: "ऑनलाइन टेस्ट में नकल रोकने के लिए क्या इंतज़ाम हैं?",
-          a: "टेस्ट के दौरान सही जवाब स्टूडेंट की स्क्रीन पर कभी नहीं आते, टाइमर अपने आप चलता है और टैब बदलने या कैमरा चेक का रिकॉर्ड स्टाफ के पास सेव होता है।",
-        },
-        {
-          q: "क्या कोई दूसरा कोचिंग इंस्टीट्यूट हमारे स्टूडेंट्स या फीस का डेटा देख सकता है?",
-          a: "कभी नहीं। हर इंस्टीट्यूट का डेटा पूरी तरह अलग और सुरक्षित रहता है, इसलिए आपके स्टूडेंट्स, टेस्ट और फीस की जानकारी सिर्फ आपके पास रहती है।",
+          q: "हमारे इंस्टीट्यूट का डेटा दूसरे इंस्टीट्यूट्स से कैसे सुरक्षित रहता है?",
+          a: "हर इंस्टीट्यूट का डेटा डेटाबेस स्तर पर अलग और सुरक्षित रखा जाता है, और हर यूज़र को सिर्फ उसके रोल के मुताबिक ही एक्सेस मिलता है।",
         },
       ],
     },
     demo: {
-      eyebrow: "लाइव डेमो देखें",
-      heading: "देखें कि InstituteOS आपके पूरे इंस्टीट्यूट को कैसे जोड़ता है",
+      eyebrow: "लाइव डेमो बुक करें",
+      heading: "देखें कैसे InstituteOS आपके पूरे इंस्टीट्यूट को एक कंट्रोल में लाता है",
       subheading:
-        "अपने कोचिंग इंस्टीट्यूट के बारे में थोड़ी जानकारी दें। हमारी टीम आपको चारों पोर्टल का लाइव डेमो दिखाएगी और आपका इंस्टीट्यूट व डायरेक्टर अकाउंट शुरू करने में मदद करेगी।",
+        "अपने इंस्टीट्यूट की जानकारी साझा करें। हमारी टीम आपको डायरेक्टर, मैनेजमेंट, टीचर, स्टूडेंट और पैरेंट पोर्टल लाइव दिखाएगी।",
       bullets: [
-        "डायरेक्टर, पैरेंट, स्टूडेंट और टीचर पोर्टल का लाइव डेमो",
-        "आपके इंस्टीट्यूट की वेबसाइट और डायरेक्टर लॉगिन का सेटअप",
-        "फीस किस्तें, स्कॉलरशिप और पैरेंट ट्रैकिंग पूरी तरह तैयार",
+        "डायरेक्टर कमांड सेंटर और फीस डैशबोर्ड का लाइव डेमो",
+        "आपके इंस्टीट्यूट की ब्रांडेड वेबसाइट और डायरेक्टर इनवाइट सेटअप",
+        "एडमिशन, अटेंडेंस, ऑनलाइन टेस्ट और पैरेंट पोर्टल तैयार",
       ],
       formTitle: "फ्री डेमो बुक करें",
       labels: {
         fullName: "आपका पूरा नाम",
-        instituteName: "कोचिंग इंस्टीट्यूट का नाम",
+        instituteName: "इंस्टीट्यूट / स्कूल का नाम",
         email: "ईमेल पता",
         phone: "मोबाइल / WhatsApp नंबर",
         city: "शहर",
@@ -1794,7 +1543,7 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
         email: "director@youracademy.in",
         phone: "+91 98XXXXXXXX",
         city: "जैसे: पुणे, कोटा, दिल्ली",
-        notes: "जैसे: पैरेंट्स अपडेट, फीस रिकॉर्ड, ऑनलाइन टेस्ट, स्टाफ मैनेजमेंट...",
+        notes: "जैसे: फीस हिसाब, पैरेंट्स अपडेट्स, एडमिशन, ऑनलाइन टेस्ट...",
       },
       studentBands: {
         under_200: "200 स्टूडेंट्स तक",
@@ -1807,7 +1556,7 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
         instituteName: "कृपया अपने इंस्टीट्यूट का नाम लिखें।",
         email: "कृपया सही ईमेल पता लिखें।",
         phone: "कृपया सही मोबाइल नंबर लिखें।",
-        genericSubmit: "अनुरोध भेजा नहीं जा सका। कृपया जानकारी जांचकर दोबारा कोशिश करें।",
+        genericSubmit: "अनुरोध भेजा नहीं जा सका। कृपया जानकारी जांचें।",
       },
       submitIdle: "फ्री डेमो बुक करें",
       submitBusy: "भेजा जा रहा है...",
@@ -1816,8 +1565,8 @@ export const MARKETING_COPY: Record<MarketingLocale, MarketingCopy> = {
     },
     footer: {
       description:
-        "कोचिंग इंस्टीट्यूट के डायरेक्टर, स्टाफ, टीचर्स, स्टूडेंट्स और पैरेंट्स को जोड़ने वाला एक आसान प्लेटफॉर्म।",
-      badge: "हर इंस्टीट्यूट के लिए अलग और सुरक्षित सिस्टम",
+        "कोचिंग इंस्टीट्यूट्स और स्कूलों के डायरेक्टर, मैनेजमेंट स्टाफ, टीचर्स, स्टूडेंट्स और पैरेंट्स को जोड़ने वाला कम्प्लीट प्लेटफॉर्म।",
+      badge: "अलग इंस्टीट्यूट स्पेस और रोल-आधारित सुरक्षा",
       colPlatform: "प्लेटफॉर्म",
       colAccess: "शुरू करें",
       copyright: "InstituteOS. सर्वाधिकार सुरक्षित।",
