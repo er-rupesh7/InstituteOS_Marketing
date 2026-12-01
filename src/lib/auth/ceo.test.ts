@@ -47,14 +47,15 @@ describe("CEO security & bootstrap", () => {
     expect(constantTimeMatch("short", "longer-string")).toBe(false);
   });
 
-  it("rejects CEO bootstrap if already initialized", async () => {
+  it("fails closed with 503 when DB permission error occurs during bootstrap status check", async () => {
     mockAdminFrom.mockImplementation((table: string) => {
       if (table === "platform_settings") {
         return {
           select: () => ({
             eq: () => ({
               maybeSingle: async () => ({
-                data: { value_json: { initialized: true } },
+                data: null,
+                error: { message: "permission denied for table platform_settings" },
               }),
             }),
           }),
@@ -63,7 +64,52 @@ describe("CEO security & bootstrap", () => {
       if (table === "platform_admins") {
         return {
           select: () => ({
-            eq: async () => ({ count: 1 }),
+            eq: async () => ({
+              count: null,
+              error: { message: "permission denied for table platform_admins" },
+            }),
+          }),
+        };
+      }
+      return { insert: async () => ({ error: null }) };
+    });
+
+    const { POST } = await import("@/app/api/ceo/bootstrap/route");
+    const req = new NextRequest("http://localhost:3000/api/ceo/bootstrap", {
+      method: "POST",
+      body: JSON.stringify({
+        email: "ceo@instituteos.in",
+        fullName: "CEO User",
+        bootstrapPassword: "TempBootstrap#Password99",
+        permanentPassword: "PermanentCeo#Password2026",
+      }),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(503);
+    const json = (await res.json()) as { error: { code: string } };
+    expect(json.error.code).toBe("CEO_BOOTSTRAP_STATUS_FAILED");
+    expect(mockCreateUser).not.toHaveBeenCalled();
+  });
+
+  it("rejects CEO bootstrap if already initialized", async () => {
+    mockAdminFrom.mockImplementation((table: string) => {
+      if (table === "platform_settings") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({
+                data: { value_json: { initialized: true } },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "platform_admins") {
+        return {
+          select: () => ({
+            eq: async () => ({ count: 1, error: null }),
           }),
         };
       }
@@ -93,7 +139,7 @@ describe("CEO security & bootstrap", () => {
         return {
           select: () => ({
             eq: () => ({
-              maybeSingle: async () => ({ data: null }),
+              maybeSingle: async () => ({ data: null, error: null }),
             }),
           }),
         };
@@ -101,7 +147,7 @@ describe("CEO security & bootstrap", () => {
       if (table === "platform_admins") {
         return {
           select: () => ({
-            eq: async () => ({ count: 0 }),
+            eq: async () => ({ count: 0, error: null }),
           }),
         };
       }
@@ -121,6 +167,109 @@ describe("CEO security & bootstrap", () => {
 
     const res = await POST(req);
     expect(res.status).toBe(401);
+  });
+
+  it("rolls back created user if platform_settings upsert fails", async () => {
+    mockCreateUser.mockResolvedValue({
+      data: { user: { id: "user-ceo-1" } },
+      error: null,
+    });
+    mockDeleteUser.mockResolvedValue({ error: null });
+    mockAdminFrom.mockImplementation((table: string) => {
+      if (table === "platform_settings") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({ data: null, error: null }),
+            }),
+          }),
+          upsert: async () => ({ error: { message: "permission denied" } }),
+        };
+      }
+      if (table === "platform_admins") {
+        return {
+          select: () => ({
+            eq: async () => ({ count: 0, error: null }),
+          }),
+          insert: async () => ({ error: null }),
+        };
+      }
+      if (table === "profiles") {
+        return { upsert: async () => ({ error: null }) };
+      }
+      return { insert: async () => ({ error: null }) };
+    });
+
+    const { POST } = await import("@/app/api/ceo/bootstrap/route");
+    const req = new NextRequest("http://localhost:3000/api/ceo/bootstrap", {
+      method: "POST",
+      body: JSON.stringify({
+        email: "ceo@instituteos.in",
+        fullName: "CEO User",
+        bootstrapPassword: "TempBootstrap#Password99",
+        permanentPassword: "PermanentCeo#Password2026",
+      }),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(500);
+    const json = (await res.json()) as { error: { code: string } };
+    expect(json.error.code).toBe("BOOTSTRAP_STATE_PERSIST_FAILED");
+    expect(mockDeleteUser).toHaveBeenCalledWith("user-ceo-1");
+  });
+
+  it("completes one-time bootstrap cleanly when permissions and state succeed", async () => {
+    mockCreateUser.mockResolvedValue({
+      data: { user: { id: "user-ceo-1" } },
+      error: null,
+    });
+    mockSignInWithPassword.mockResolvedValue({ error: null });
+    mockAdminFrom.mockImplementation((table: string) => {
+      if (table === "platform_settings") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({ data: null, error: null }),
+            }),
+          }),
+          upsert: async () => ({ error: null }),
+        };
+      }
+      if (table === "platform_admins") {
+        return {
+          select: () => ({
+            eq: async () => ({ count: 0, error: null }),
+          }),
+          insert: async () => ({ error: null }),
+        };
+      }
+      if (table === "profiles") {
+        return { upsert: async () => ({ error: null }) };
+      }
+      return { insert: async () => ({ error: null }) };
+    });
+
+    const { POST } = await import("@/app/api/ceo/bootstrap/route");
+    const req = new NextRequest("http://localhost:3000/api/ceo/bootstrap", {
+      method: "POST",
+      body: JSON.stringify({
+        email: "ceo@instituteos.in",
+        fullName: "CEO User",
+        bootstrapPassword: "TempBootstrap#Password99",
+        permanentPassword: "PermanentCeo#Password2026",
+      }),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(201);
+    const json = (await res.json()) as {
+      success: boolean;
+      data: { initialized: boolean; bootstrapDisabled: boolean; signedIn: boolean };
+    };
+    expect(json.success).toBe(true);
+    expect(json.data.initialized).toBe(true);
+    expect(json.data.bootstrapDisabled).toBe(true);
+    expect(json.data.signedIn).toBe(true);
   });
 
   it("rejects unauthenticated GET /api/ceo/overview with 401", async () => {

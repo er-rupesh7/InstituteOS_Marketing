@@ -75,6 +75,14 @@ export async function getCeoBootstrapStatus(): Promise<CeoBootstrapStatus> {
       .eq("is_active", true),
   ]);
 
+  if (settingsRes.error || adminsRes.error) {
+    throw new CeoAuthError(
+      "CEO_BOOTSTRAP_STATUS_FAILED",
+      "Database error verifying CEO bootstrap state. Ensure Supabase service_role privileges are configured.",
+      503,
+    );
+  }
+
   const stateJson = settingsRes.data?.value_json as
     | { initialized?: boolean; disabled?: boolean }
     | null
@@ -125,7 +133,15 @@ export async function resolveCeoContext(options?: {
     .eq("is_active", true)
     .maybeSingle();
 
-  if (adminErr || !platformAdmin) {
+  if (adminErr) {
+    throw new CeoAuthError(
+      "CEO_VERIFICATION_FAILED",
+      "Unable to verify Platform Admin privileges against Supabase.",
+      503,
+    );
+  }
+
+  if (!platformAdmin) {
     throw new CeoAuthError(
       "CEO_FORBIDDEN",
       "Access denied: active Platform Admin privileges are required.",

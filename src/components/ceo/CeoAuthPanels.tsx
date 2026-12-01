@@ -456,9 +456,11 @@ export function CeoForcePasswordChangePanel({ email }: { email: string }) {
 export function CeoStatusMessagePanel({
   mode,
   missingKeys = [],
+  detail,
 }: {
-  mode: "unconfigured" | "forbidden";
+  mode: "unconfigured" | "forbidden" | "database_error";
   missingKeys?: string[];
+  detail?: string;
 }) {
   const router = useRouter();
 
@@ -472,12 +474,16 @@ export function CeoStatusMessagePanel({
       title={
         mode === "unconfigured"
           ? "Supabase Configuration Required"
-          : "Access Denied"
+          : mode === "database_error"
+            ? "Database Permission Error"
+            : "Access Denied"
       }
       subtitle={
         mode === "unconfigured"
           ? "Connect this application to the shared InstituteOS Supabase project in .env.local."
-          : "Only active Platform Admins in platform_admins may access /ceo."
+          : mode === "database_error"
+            ? "Could not verify CEO bootstrap state or Platform Admin privileges in Supabase."
+            : "Only active Platform Admins in platform_admins may access /ceo."
       }
     >
       {mode === "unconfigured" ? (
@@ -493,6 +499,25 @@ export function CeoStatusMessagePanel({
             <code>CEO_BOOTSTRAP_PASSWORD</code> in <code>.env.local</code>, then
             restart the server.
           </p>
+        </div>
+      ) : mode === "database_error" ? (
+        <div className="space-y-4 text-xs leading-relaxed text-slate-700">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-red-700"
+          >
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              {detail ??
+                "Supabase rejected server queries on platform_admins / platform_settings. Review and execute supabase/FIX_SERVICE_ROLE_PRIVILEGES.sql in Supabase SQL Editor."}
+            </span>
+          </div>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-950 px-4 text-sm font-semibold text-white"
+          >
+            Back to Marketing Home
+          </Link>
         </div>
       ) : (
         <div className="space-y-4">

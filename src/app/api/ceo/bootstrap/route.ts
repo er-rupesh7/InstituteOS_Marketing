@@ -5,7 +5,11 @@ import { checkRateLimit } from "@/lib/security/rate-limit";
 import { recordAuditLog } from "@/lib/security/audit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { constantTimeMatch, getCeoBootstrapStatus } from "@/lib/auth/ceo";
+import {
+  CeoAuthError,
+  constantTimeMatch,
+  getCeoBootstrapStatus,
+} from "@/lib/auth/ceo";
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
@@ -18,7 +22,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const status = await getCeoBootstrapStatus();
+  let status;
+  try {
+    status = await getCeoBootstrapStatus();
+  } catch (err) {
+    if (err instanceof CeoAuthError) {
+      return apiError(err.code, err.message, err.status);
+    }
+    return apiError(
+      "CEO_BOOTSTRAP_STATUS_FAILED",
+      "Database error verifying CEO bootstrap state.",
+      503,
+    );
+  }
+
   if (!status.supabaseReady) {
     return apiError(
       "SUPABASE_NOT_CONFIGURED",
@@ -140,20 +157,31 @@ export async function POST(request: NextRequest) {
   }
 
   // Permanently disable one-time bootstrap
-  await admin.from("platform_settings").upsert(
-    {
-      key: "ceo_bootstrap_state",
-      value_json: {
-        initialized: true,
-        disabled: true,
-        initializedAt: new Date().toISOString(),
-        ceoUserId: userId,
+  const { error: settingsUpsertErr } = await admin
+    .from("platform_settings")
+    .upsert(
+      {
+        key: "ceo_bootstrap_state",
+        value_json: {
+          initialized: true,
+          disabled: true,
+          initializedAt: new Date().toISOString(),
+          ceoUserId: userId,
+        },
+        description: "Tracks permanent disablement of one-time CEO bootstrap.",
+        updated_by: userId,
       },
-      description: "Tracks permanent disablement of one-time CEO bootstrap.",
-      updated_by: userId,
-    },
-    { onConflict: "key" },
-  );
+      { onConflict: "key" },
+    );
+
+  if (settingsUpsertErr) {
+    await admin.auth.admin.deleteUser(userId);
+    return apiError(
+      "BOOTSTRAP_STATE_PERSIST_FAILED",
+      "Failed to persist CEO bootstrap lock state. Bootstrap aborted and rolled back.",
+      500,
+    );
+  }
 
   // Establish Supabase Auth session cookie
   const serverSupabase = await createSupabaseServerClient();

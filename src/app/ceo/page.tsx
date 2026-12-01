@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 
 type CeoPageState =
   | { mode: "unconfigured"; missingKeys: string[] }
+  | { mode: "database_error"; detail: string }
   | { mode: "bootstrap"; bootstrapPasswordSet: boolean }
   | { mode: "login" }
   | { mode: "forbidden" }
@@ -35,7 +36,18 @@ async function loadCeoPageState(): Promise<CeoPageState> {
     return { mode: "unconfigured", missingKeys: env.missingKeys };
   }
 
-  const bootstrap = await getCeoBootstrapStatus();
+  let bootstrap;
+  try {
+    bootstrap = await getCeoBootstrapStatus();
+  } catch (err) {
+    return {
+      mode: "database_error",
+      detail:
+        err instanceof Error
+          ? err.message
+          : "Unable to verify CEO bootstrap state in Supabase.",
+    };
+  }
 
   try {
     const ceo = await resolveCeoContext({ allowPendingPasswordChange: true });
@@ -48,6 +60,9 @@ async function loadCeoPageState(): Promise<CeoPageState> {
     return { mode: "ready", email: ceo.email, data };
   } catch (err) {
     if (err instanceof CeoAuthError) {
+      if (err.status === 503) {
+        return { mode: "database_error", detail: err.message };
+      }
       if (err.status === 401) {
         if (bootstrap.bootstrapAllowed || !bootstrap.initialized) {
           return {
@@ -74,6 +89,12 @@ export default async function CeoPage() {
         mode="unconfigured"
         missingKeys={state.missingKeys}
       />
+    );
+  }
+
+  if (state.mode === "database_error") {
+    return (
+      <CeoStatusMessagePanel mode="database_error" detail={state.detail} />
     );
   }
 
